@@ -1,0 +1,12 @@
+---
+description: Project rules for my portfolio website
+alwaysApply: true
+---
+
+- This is a portfolio website built with Astro and Tailwind CSS.
+- Put reusable components in src/components, layouts in src/layouts, pages in src/pages.
+- Write clean, simple code. Do not add new libraries unless I ask.
+- Build mobile-first and make everything responsive.
+- Use semantic HTML (header, main, section, footer, etc.).
+- Do one task at a time and do not change files unrelated to the task.
+- Use Tailwind classes for styling. No inline styles.
