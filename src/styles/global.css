@@ -1,1 +1,123 @@
 @import "tailwindcss";
+
+@theme static {
+  --color-bg: #ffffff;
+  --color-card: #f9f9f6;
+  --color-text-primary: #0b0b0c;
+  --color-text-secondary: #5f5f63;
+  --color-border: #dbdbd6;
+  --color-button-stroke: #0a32ff;
+  --color-accent-blue: #3b5bff;
+  --color-accent-red: #e5484d;
+  --font-heading: "Inter Tight", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Geist Mono", monospace;
+}
+
+.dark {
+  --color-bg: #0a0a0b;
+  --color-card: #141416;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #bebec1;
+  --color-border: #29292e;
+}
+
+@utility text-h1 {
+  font-family: var(--font-heading);
+  font-size: 76px;
+  line-height: 82px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@utility text-h2 {
+  font-family: var(--font-heading);
+  font-size: 68px;
+  line-height: 70px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@utility text-h3 {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-h4 {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-h5 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-body-lg {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility text-body-md {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-body-sm {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-button {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@utility text-nav-link {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@utility text-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 26px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+}
