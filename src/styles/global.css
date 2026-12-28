@@ -22,6 +22,16 @@
   --color-border: #29292e;
 }
 
+:root {
+  --header-height: 72px;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --header-height: 78px;
+  }
+}
+
 @utility text-h1 {
   font-family: var(--font-heading);
   font-size: 76px;

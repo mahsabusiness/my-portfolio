@@ -1,24 +1,24 @@
 ---
-import '../styles/global.css';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap"
-			rel="stylesheet"
-		/>
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1 class="text-h1 text-text-primary">Astro</h1>
-		<p class="text-body-lg text-text-secondary">Design tokens test</p>
-	</body>
-</html>
+<Layout title="Design">
+	<section id="hero" class="min-h-screen">
+		<h1 class="text-h1">Hero</h1>
+	</section>
+	<section id="work" class="min-h-screen">
+		<h2 class="text-h2">Work</h2>
+	</section>
+	<section id="services" class="min-h-screen">
+		<h2 class="text-h2">Services</h2>
+	</section>
+	<section id="process" class="min-h-screen">
+		<h2 class="text-h2">Process</h2>
+	</section>
+	<section id="faq" class="min-h-screen">
+		<h2 class="text-h2">FAQ</h2>
+	</section>
+	<section id="about" class="min-h-screen">
+		<h2 class="text-h2">About</h2>
+	</section>
+</Layout>

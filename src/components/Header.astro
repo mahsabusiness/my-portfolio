@@ -1,0 +1,224 @@
+---
+const siteName = 'Design';
+
+const navLinks = [
+	{ href: '#work', label: 'Work' },
+	{ href: '#services', label: 'Services' },
+	{ href: '#process', label: 'Process' },
+	{ href: '#faq', label: 'FAQ' },
+	{ href: '#about', label: 'About' },
+];
+---
+
+<header class="fixed top-0 z-50 w-full bg-bg">
+	<div class="relative z-50 bg-bg px-4 lg:px-8">
+		<div
+			class="mx-auto flex h-[var(--header-height)] w-full max-w-[1128px] items-center justify-between py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+		>
+			<a href="/" class="font-heading text-[24px] leading-7 font-medium text-text-primary lg:text-[32px] lg:leading-10">
+				{siteName}
+			</a>
+
+			<nav class="hidden lg:block" aria-label="Primary">
+				<ul class="flex items-center gap-3">
+					{
+						navLinks.map((link) => (
+							<li>
+								<a
+									href={link.href}
+									class="inline-flex rounded-full px-3 py-2 text-nav-link text-text-secondary transition-colors duration-150 hover:bg-card hover:text-text-primary focus-visible:bg-card focus-visible:text-text-primary aria-[current=true]:bg-card aria-[current=true]:text-text-primary"
+								>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<div class="flex items-center gap-2 lg:justify-self-end lg:gap-3">
+				<a
+					href="https://t.me/YOUR_USERNAME"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card py-[10px] pr-5 pl-4 text-button text-text-primary lg:h-[46px] lg:py-3"
+				>
+					<img src="/images/telegram.svg" alt="" width="22" height="22" class="size-5 shrink-0 lg:size-[22px]" />
+					Contact
+				</a>
+
+				<button
+					id="menu-toggle"
+					type="button"
+					class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card p-3 text-text-primary lg:hidden"
+					aria-expanded="false"
+					aria-controls="mobile-menu"
+					aria-label="Open menu"
+				>
+					<svg
+						data-icon="open"
+						class="size-4 shrink-0"
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						aria-hidden="true"
+					>
+						<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+					</svg>
+					<svg
+						data-icon="close"
+						class="hidden size-4 shrink-0"
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						aria-hidden="true"
+					>
+						<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<nav
+		id="mobile-menu"
+		class="fixed inset-0 z-40 hidden h-dvh flex-col bg-bg pt-[var(--header-height)] lg:hidden"
+		aria-label="Mobile"
+	>
+		<ul class="mx-4 flex flex-col">
+			{
+				navLinks.map((link) => (
+					<li class="border-b border-border last:border-b-0">
+						<a
+							href={link.href}
+							class="flex min-h-[54px] items-center justify-between px-3 py-1 text-body-md text-text-secondary active:bg-card active:text-text-primary aria-[current=true]:bg-card aria-[current=true]:text-text-primary"
+						>
+							{link.label}
+							<svg
+								class="size-5 shrink-0"
+								width="20"
+								height="20"
+								viewBox="0 0 20 20"
+								fill="none"
+								aria-hidden="true"
+							>
+								<path
+									d="M7.5 4.5L13 10l-5.5 5.5"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"></path>
+							</svg>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+		<div class="mt-auto px-4 pb-6">
+			<a
+				href="https://t.me/YOUR_USERNAME"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="flex h-[50px] items-center justify-center rounded-full bg-accent-blue text-button text-white"
+			>
+				Start a project
+			</a>
+		</div>
+	</nav>
+</header>
+
+<script>
+	const toggle = document.querySelector('#menu-toggle');
+	const menu = document.querySelector('#mobile-menu');
+	const openIcon = toggle?.querySelector('[data-icon="open"]');
+	const closeIcon = toggle?.querySelector('[data-icon="close"]');
+	const desktopQuery = window.matchMedia('(min-width: 1024px)');
+	const desktopLinks = document.querySelectorAll('nav[aria-label="Primary"] a');
+	const mobileLinks = document.querySelectorAll('#mobile-menu ul a');
+	const sectionIds = ['work', 'services', 'process', 'faq', 'about'];
+	const sections = sectionIds
+		.map((id) => document.getElementById(id))
+		.filter((section) => section instanceof HTMLElement);
+
+	function setMenuOpen(open) {
+		if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
+
+		toggle.setAttribute('aria-expanded', String(open));
+		toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+		menu.classList.toggle('hidden', !open);
+		menu.classList.toggle('flex', open);
+		openIcon?.classList.toggle('hidden', open);
+		closeIcon?.classList.toggle('hidden', !open);
+		document.documentElement.classList.toggle('overflow-hidden', open);
+		document.body.classList.toggle('overflow-hidden', open);
+	}
+
+	function setActiveSection(id) {
+		[...desktopLinks, ...mobileLinks].forEach((link) => {
+			if (id && link.getAttribute('href') === `#${id}`) {
+				link.setAttribute('aria-current', 'true');
+			} else {
+				link.removeAttribute('aria-current');
+			}
+		});
+	}
+
+	toggle?.addEventListener('click', () => {
+		const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+		setMenuOpen(!isOpen);
+	});
+
+	menu?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', () => {
+			setMenuOpen(false);
+			const href = link.getAttribute('href');
+			if (href?.startsWith('#')) setActiveSection(href.slice(1));
+		});
+	});
+
+	desktopLinks.forEach((link) => {
+		link.addEventListener('click', () => {
+			const id = link.getAttribute('href')?.slice(1);
+			if (id) setActiveSection(id);
+		});
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') setMenuOpen(false);
+	});
+
+	desktopQuery.addEventListener('change', (event) => {
+		if (event.matches) setMenuOpen(false);
+	});
+
+	const visibleRatios = new Map();
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				visibleRatios.set(entry.target.id, entry.intersectionRatio);
+			});
+
+			let activeId = '';
+			let bestRatio = 0;
+
+			visibleRatios.forEach((ratio, id) => {
+				if (ratio > bestRatio) {
+					bestRatio = ratio;
+					activeId = id;
+				}
+			});
+
+			if (activeId && bestRatio > 0) setActiveSection(activeId);
+			else setActiveSection('');
+		},
+		{
+			rootMargin: `-${getComputedStyle(document.documentElement).getPropertyValue('--header-height').trim()} 0px 0px 0px`,
+			threshold: [0, 0.25, 0.5, 0.75, 1],
+		},
+	);
+
+	sections.forEach((section) => observer.observe(section));
+</script>
