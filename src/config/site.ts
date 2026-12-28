@@ -1,0 +1,4 @@
+export const siteName = 'Design';
+export const telegramUrl = 'https://t.me/YOUR_USERNAME';
+// this will point to the project request form page later
+export const startProjectUrl = telegramUrl;

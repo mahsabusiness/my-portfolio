@@ -1,0 +1,33 @@
+---
+import { startProjectUrl } from '../config/site';
+---
+
+<section id="hero" class="px-4 pt-[72px] pb-[72px] lg:px-0">
+	<div class="mx-auto flex max-w-[730px] flex-col items-center text-center">
+		<p class="text-body-sm text-accent-blue uppercase">Available for new projects</p>
+		<h1 class="mt-6 text-h1 text-text-primary max-lg:text-[40px] max-lg:leading-[44px]">
+			Websites that earn trust and drive action
+		</h1>
+		<p class="mt-4 text-body-lg text-text-secondary max-lg:text-[18px] max-lg:leading-[26px]">
+			Conversion-focused website design for AI, SaaS, and tech startups, from first idea to launch.
+		</p>
+		<div class="mt-10 flex w-full flex-col gap-3 min-[380px]:flex-row min-[380px]:justify-center">
+			<a
+				href={startProjectUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex h-[50px] w-full items-center justify-center rounded-full border border-button-stroke bg-accent-blue px-6 text-button text-white min-[380px]:w-auto"
+			>
+				Start a project
+			</a>
+			<a
+				href="#work"
+				class="inline-flex h-[50px] w-full items-center justify-center rounded-full border border-border bg-card px-6 text-button text-text-primary min-[380px]:w-auto"
+			>
+				See the work
+			</a>
+		</div>
+	</div>
+	<!-- slider goes here -->
+	<div class="h-[72px]" aria-hidden="true"></div>
+</section>

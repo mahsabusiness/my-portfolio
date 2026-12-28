@@ -1,5 +1,6 @@
 ---
-const siteName = 'Design';
+import { siteName, startProjectUrl, telegramUrl } from '../config/site';
+
 
 const navLinks = [
 	{ href: '#work', label: 'Work' },
@@ -38,7 +39,7 @@ const navLinks = [
 
 			<div class="flex items-center gap-2 lg:justify-self-end lg:gap-3">
 				<a
-					href="https://t.me/YOUR_USERNAME"
+					href={telegramUrl}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card py-[10px] pr-5 pl-4 text-button text-text-primary lg:h-[46px] lg:py-3"
@@ -118,7 +119,7 @@ const navLinks = [
 		</ul>
 		<div class="mt-auto px-4 pb-6">
 			<a
-				href="https://t.me/YOUR_USERNAME"
+				href={startProjectUrl}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="flex h-[50px] items-center justify-center rounded-full bg-accent-blue text-button text-white"
