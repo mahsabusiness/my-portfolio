@@ -10,3 +10,6 @@ alwaysApply: true
 - Use semantic HTML (header, main, section, footer, etc.).
 - Do one task at a time and do not change files unrelated to the task.
 - Use Tailwind classes for styling. No inline styles.
+- Every section's content must use the page-container class for horizontal padding. Never write custom left/right padding for a section. Full-width backgrounds or sliders go outside it.
+- Never hard-code font sizes. Use the text-* utilities from global.css, which are already responsive.
+- Every section header (eyebrow + h2) must use SectionHeader.astro.

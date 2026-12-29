@@ -1,23 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
+import CaseStudies from '../components/CaseStudies.astro';
 ---
 
 <Layout title="Design">
 	<Hero />
-	<section id="work" class="min-h-screen">
-		<h2 class="text-h2">Work</h2>
-	</section>
+	<CaseStudies />
 	<section id="services" class="min-h-screen">
-		<h2 class="text-h2">Services</h2>
+		<div class="page-container">
+			<h2 class="text-h2">Services</h2>
+		</div>
 	</section>
 	<section id="process" class="min-h-screen">
-		<h2 class="text-h2">Process</h2>
+		<div class="page-container">
+			<h2 class="text-h2">Process</h2>
+		</div>
 	</section>
 	<section id="faq" class="min-h-screen">
-		<h2 class="text-h2">FAQ</h2>
+		<div class="page-container">
+			<h2 class="text-h2">FAQ</h2>
+		</div>
 	</section>
 	<section id="about" class="min-h-screen">
-		<h2 class="text-h2">About</h2>
+		<div class="page-container">
+			<h2 class="text-h2">About</h2>
+		</div>
 	</section>
 </Layout>

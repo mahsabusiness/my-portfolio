@@ -14,34 +14,36 @@ const highlights = [
 ];
 ---
 
-<section id="hero" class="px-4 pt-10 pb-[72px] md:pt-12 lg:px-0 lg:pt-[64px]">
-	<div class="mx-auto flex max-w-[730px] flex-col items-center text-center">
-		<p class="text-body-sm text-accent-blue uppercase">Available for new projects</p>
-		<h1 class="mt-5 w-full max-w-[358px] text-balance text-h1 text-text-primary max-md:text-[40px] max-md:leading-[44px] min-[500px]:max-w-none min-[500px]:text-wrap md:mt-6 md:max-lg:text-[64px] md:max-lg:leading-[68px]">
-			Websites that earn <br class="hidden min-[500px]:inline" />trust and drive action
-		</h1>
-		<p class="mt-4 w-full max-w-[455px] text-pretty text-body-lg text-text-secondary max-md:text-[18px] max-md:leading-[26px] md:max-w-[570px] md:text-wrap">
-			Conversion-focused website design for AI, SaaS, and tech <br class="hidden md:inline" />startups, from first idea to launch.
-		</p>
-		<div class="mt-6 flex w-full flex-col gap-3 min-[460px]:flex-row min-[460px]:justify-center md:mt-8 lg:mt-8">
-			<a
-				href={startProjectUrl}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="inline-flex h-[46px] w-full items-center justify-center rounded-full border border-button-stroke bg-accent-blue px-6 text-button text-white min-[460px]:w-auto md:h-[50px]"
-			>
-				Start a project
-			</a>
-			<a
-				href="#work"
-				class="inline-flex h-[46px] w-full items-center justify-center rounded-full border border-border bg-card px-6 text-button text-text-primary min-[460px]:w-auto md:h-[50px]"
-			>
-				See the work
-			</a>
+<section id="hero" class="pt-10 pb-10 md:pt-12 md:pb-14 lg:pt-[64px] lg:pb-[72px]">
+	<div class="page-container">
+		<div class="mx-auto flex max-w-[730px] flex-col items-center text-center">
+			<p class="text-body-sm text-accent-blue uppercase">Available for new projects</p>
+			<h1 class="mt-5 w-full max-w-[358px] text-balance text-h1 text-text-primary min-[500px]:max-w-none min-[500px]:text-wrap md:mt-6">
+				Websites that earn <br class="hidden min-[500px]:inline" />trust and drive action
+			</h1>
+			<p class="mt-4 w-full max-w-[455px] text-pretty text-body-lg text-text-secondary md:max-w-[570px] md:text-wrap">
+				Conversion-focused website design for AI, SaaS, and tech <br class="hidden md:inline" />startups, from first idea to launch.
+			</p>
+			<div class="mt-6 flex w-full flex-col gap-3 min-[460px]:flex-row min-[460px]:justify-center md:mt-8 lg:mt-8">
+				<a
+					href={startProjectUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex h-[46px] w-full items-center justify-center rounded-full border border-button-stroke bg-accent-blue px-6 text-button text-white min-[460px]:w-auto md:h-[50px]"
+				>
+					Start a project
+				</a>
+				<a
+					href="#work"
+					class="inline-flex h-[46px] w-full items-center justify-center rounded-full border border-border bg-card px-6 text-button text-text-primary min-[460px]:w-auto md:h-[50px]"
+				>
+					See the work
+				</a>
+			</div>
 		</div>
 	</div>
 
-	<div class="relative mt-[48px] -mx-4 w-[calc(100%+2rem)] overflow-x-clip overflow-y-visible md:mt-[48px] lg:mx-0 lg:mt-[56px] lg:w-full" data-hero-slider>
+	<div class="relative mt-[48px] w-full overflow-x-clip overflow-y-visible md:mt-[48px] lg:mt-[56px]" data-hero-slider>
 		<div
 			class="relative mx-auto h-[calc(min(888px,100vw-32px)*617/888)] w-full touch-pan-y select-none lg:h-[617px]"
 			data-hero-stage
@@ -49,7 +51,7 @@ const highlights = [
 			{
 				slides.map((slide, index) => (
 					<figure
-						class="hero-slide absolute top-1/2 left-1/2 aspect-[888/617] w-[min(888px,calc(100vw-32px))] cursor-zoom-in overflow-hidden rounded-xl shadow-[0_8px_24px_-10px_rgba(0,0,0,0.08)] lg:h-[617px] lg:w-[888px] lg:rounded-3xl"
+						class="hero-slide absolute top-1/2 left-1/2 aspect-[888/617] w-[min(888px,calc(100vw-32px))] max-md:w-[calc(100vw-2*var(--page-padding))] cursor-zoom-in overflow-hidden rounded-xl shadow-[0_8px_24px_-10px_rgba(0,0,0,0.08)] lg:h-[617px] lg:w-[888px] lg:rounded-3xl"
 						data-hero-slide
 						data-pos={index === 0 ? 'center' : index === 1 ? 'right' : index === slides.length - 1 ? 'left' : 'far-right'}
 						role="button"
@@ -64,18 +66,20 @@ const highlights = [
 		</div>
 	</div>
 
-	<ul
-		class="hero-highlights relative mx-auto mt-[64px] flex max-w-[1128px] flex-col divide-y divide-border border-y border-border md:mt-[72px] min-[780px]:flex-row min-[780px]:divide-x min-[780px]:divide-y-0 min-[780px]:border-y-0 min-[1024px]:max-[1159px]:mx-4"
-	>
-		{
-			highlights.map((highlight) => (
-				<li class="hero-highlight flex items-center gap-2 px-4 py-5 min-[780px]:flex-[1_1_auto] min-[780px]:justify-center">
-					<img src={highlight.src} alt="" width="24" height="24" class="hero-highlight-icon size-5 shrink-0" />
-					<span class="hero-highlight-text whitespace-nowrap text-[16px] leading-[22px] text-text-primary">{highlight.text}</span>
-				</li>
-			))
-		}
-	</ul>
+	<div class="page-container">
+		<ul
+			class="hero-highlights relative mt-[64px] flex flex-col divide-y divide-border border-y border-border md:mt-[72px] min-[780px]:flex-row min-[780px]:divide-x min-[780px]:divide-y-0 min-[780px]:border-y-0"
+		>
+			{
+				highlights.map((highlight) => (
+					<li class="hero-highlight flex items-center gap-2 px-4 py-5 min-[780px]:flex-[1_1_auto] min-[780px]:justify-center">
+						<img src={highlight.src} alt="" width="24" height="24" class="hero-highlight-icon size-5 shrink-0" />
+						<span class="hero-highlight-text whitespace-nowrap text-[16px] leading-[22px] text-text-primary">{highlight.text}</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
 
 	<dialog
 		class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center border-0 bg-transparent p-0 opacity-100 transition-opacity duration-200 open:flex backdrop:bg-black/80 motion-reduce:transition-none motion-reduce:duration-0"

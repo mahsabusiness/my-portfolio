@@ -1,0 +1,104 @@
+---
+interface CaseStudy {
+	title: string;
+	tags: string[];
+	description: string;
+	href: string;
+	media?: string;
+}
+
+const caseStudies: CaseStudy[] = [
+	{
+		title: 'SaaS Solutions',
+		tags: ['AI Sales Platform', 'Website Redesign', 'Framer Development'],
+		description:
+			'A SaaS sales platform designed to connect lead discovery, AI outreach, and pipeline management in one workspace. The product experience and marketing website were built to simplify sales workflows and help teams make smarter decisions.',
+		href: '#',
+		media: '',
+	},
+	{
+		title: 'NumHub',
+		tags: ['B2B SaaS', 'Website Redesign', 'Framer Development'],
+		description:
+			"A redesign of NumHub's homepage, built around one promise: own your numbers and get your calls answered. The messaging, page structure, and product visuals were reworked to guide visitors from problem to solution to proof, leading to one clear action.",
+		href: '#',
+		media: '',
+	},
+	{
+		title: 'Vigil',
+		tags: ['B2B SaaS', 'AI Cybersecurity', 'Landing Page Design'],
+		description:
+			'A landing page for Vigil, an AI-powered cybersecurity platform that detects and contains threats inside company networks. The messaging, page structure, and custom isometric visuals were designed to explain the product, build trust, and simplify complex security concepts.',
+		href: '#',
+		media: '',
+	},
+	{
+		title: 'Closely',
+		tags: ['AI Sales Platform', 'SaaS Product Design', 'Framer Development'],
+		description:
+			'A SaaS sales platform designed to connect lead discovery, AI outreach, and pipeline management in one workspace. The product experience and marketing website were built to simplify sales workflows and help teams make smarter decisions.',
+		href: '#',
+		media: '',
+	},
+];
+import SectionHeader from './SectionHeader.astro';
+---
+
+<section id="work" class="py-12 md:py-16 lg:py-24">
+	<div class="page-container">
+		<SectionHeader eyebrow="SELECTED WORK" title="Case studies" />
+
+		<div class="flex flex-col gap-4 md:gap-6 lg:gap-8">
+			{
+				caseStudies.map((study, index) => (
+					<article
+						class:list={[
+							'flex w-full flex-col-reverse gap-6 rounded-2xl bg-bg px-4 pt-4 pb-8 inset-ring inset-ring-border shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:rounded-[20px] md:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] md:max-[870px]:px-6 md:max-[870px]:pt-6 md:max-[870px]:pb-10 min-[870px]:items-stretch min-[870px]:gap-0 min-[870px]:p-6 lg:rounded-3xl lg:p-8',
+							index % 2 === 1 ? 'min-[870px]:flex-row-reverse' : 'min-[870px]:flex-row',
+						]}
+					>
+						<div class="flex min-w-0 flex-1 flex-col justify-between gap-6 min-[870px]:gap-0 min-[870px]:px-6 min-[870px]:max-[929px]:pb-0 min-[930px]:pb-6">
+							<div>
+								<h3 class="text-h3 text-text-primary">{study.title}</h3>
+								{/* Clips the dot before the first tag on each line */}
+								<div class="mt-3 overflow-hidden">
+									<ul class="-ml-[30px] flex flex-wrap items-center gap-y-1 text-body-md text-text-secondary max-lg:font-normal">
+										{study.tags.map((tag) => (
+											<li class="flex items-center gap-3 pl-3">
+												<span class="size-1.5 shrink-0 rounded-full bg-border" aria-hidden="true" />
+												{tag}
+											</li>
+										))}
+									</ul>
+								</div>
+								<p class="mt-4 text-body-md text-text-primary max-lg:font-normal">{study.description}</p>
+							</div>
+
+							<a href={study.href} class="inline-flex items-center gap-1.5 self-start text-body-md text-accent-blue">
+								View case study
+								<svg
+									class="size-4 shrink-0"
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d="M3 8h10M9 4l4 4-4 4" />
+								</svg>
+							</a>
+						</div>
+
+						<div class="aspect-[480/456] w-full shrink-0 overflow-hidden rounded-xl bg-card min-[870px]:w-[45%] min-[870px]:max-w-[480px] lg:rounded-2xl">
+							<!-- A <video autoplay loop muted playsinline> will replace this placeholder. -->
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

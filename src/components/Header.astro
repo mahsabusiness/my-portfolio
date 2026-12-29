@@ -12,9 +12,9 @@ const navLinks = [
 ---
 
 <header class="fixed top-0 z-50 w-full bg-bg">
-	<div class="relative z-50 bg-bg px-4 lg:px-8">
+	<div class="relative z-50 bg-bg">
 		<div
-			class="mx-auto flex h-[var(--header-height)] w-full max-w-[1128px] items-center justify-between py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+			class="page-container flex h-[var(--header-height)] items-center justify-between py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
 		>
 			<a href="/" class="font-heading text-[24px] leading-7 font-medium text-text-primary lg:text-[32px] lg:leading-10">
 				{siteName}
@@ -88,7 +88,7 @@ const navLinks = [
 		class="fixed inset-0 z-40 hidden h-dvh flex-col bg-bg pt-[var(--header-height)] lg:hidden"
 		aria-label="Mobile"
 	>
-		<ul class="mx-4 flex flex-col">
+		<ul class="page-container flex flex-col">
 			{
 				navLinks.map((link) => (
 					<li class="border-b border-border last:border-b-0">
@@ -117,7 +117,7 @@ const navLinks = [
 				))
 			}
 		</ul>
-		<div class="mt-auto px-4 pb-6">
+		<div class="page-container mt-auto pb-6">
 			<a
 				href={startProjectUrl}
 				target="_blank"
