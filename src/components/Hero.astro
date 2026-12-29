@@ -21,7 +21,7 @@ const highlights = [
 			<h1 class="mt-5 w-full max-w-[358px] text-balance text-h1 text-text-primary min-[500px]:max-w-none min-[500px]:text-wrap md:mt-6">
 				Websites that earn <br class="hidden min-[500px]:inline" />trust and drive action
 			</h1>
-			<p class="mt-4 w-full max-w-[455px] text-pretty text-body-lg text-text-secondary md:max-w-[570px] md:text-wrap">
+			<p class="mt-4 w-full max-w-[455px] min-[354px]:max-[500px]:max-w-[322px] text-pretty text-body-lg text-text-secondary md:max-w-[570px] md:text-wrap">
 				Conversion-focused website design for AI, SaaS, and tech <br class="hidden md:inline" />startups, from first idea to launch.
 			</p>
 			<div class="mt-6 flex w-full flex-col gap-3 min-[460px]:flex-row min-[460px]:justify-center md:mt-8 lg:mt-8">
@@ -51,7 +51,7 @@ const highlights = [
 			{
 				slides.map((slide, index) => (
 					<figure
-						class="hero-slide absolute top-1/2 left-1/2 aspect-[888/617] w-[min(888px,calc(100vw-32px))] max-md:w-[calc(100vw-2*var(--page-padding))] cursor-zoom-in overflow-hidden rounded-xl shadow-[0_8px_24px_-10px_rgba(0,0,0,0.08)] lg:h-[617px] lg:w-[888px] lg:rounded-3xl"
+						class="hero-slide absolute top-1/2 left-1/2 aspect-[888/617] w-[min(888px,calc(100vw-32px))] max-md:w-[calc(100vw-2*var(--page-padding))] cursor-zoom-in overflow-hidden rounded-xl border border-border shadow-[0_8px_24px_-10px_rgba(0,0,0,0.08)] max-md:shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] lg:h-[617px] lg:w-[888px] lg:rounded-3xl"
 						data-hero-slide
 						data-pos={index === 0 ? 'center' : index === 1 ? 'right' : index === slides.length - 1 ? 'left' : 'far-right'}
 						role="button"
@@ -68,11 +68,11 @@ const highlights = [
 
 	<div class="page-container">
 		<ul
-			class="hero-highlights relative mt-[64px] flex flex-col divide-y divide-border border-y border-border md:mt-[72px] min-[780px]:flex-row min-[780px]:divide-x min-[780px]:divide-y-0 min-[780px]:border-y-0"
+			class="hero-highlights relative mt-[64px] flex flex-col divide-y divide-border border-y border-border max-[780px]:divide-transparent max-[780px]:border-transparent md:mt-[72px] min-[780px]:flex-row min-[780px]:divide-x min-[780px]:divide-y-0 min-[780px]:border-y-0"
 		>
 			{
 				highlights.map((highlight) => (
-					<li class="hero-highlight flex items-center gap-2 px-4 py-5 min-[780px]:flex-[1_1_auto] min-[780px]:justify-center">
+					<li class="hero-highlight flex items-center gap-2 px-4 py-5 max-[780px]:justify-center max-[780px]:text-center min-[780px]:flex-[1_1_auto] min-[780px]:justify-center">
 						<img src={highlight.src} alt="" width="24" height="24" class="hero-highlight-icon size-5 shrink-0" />
 						<span class="hero-highlight-text whitespace-nowrap text-[16px] leading-[22px] text-text-primary">{highlight.text}</span>
 					</li>
@@ -202,22 +202,43 @@ const highlights = [
 		}
 	}
 
+	.hero-highlights::before,
+	.hero-highlights::after,
+	.hero-highlight:not(:last-child)::after {
+		content: "";
+		position: absolute;
+		right: 0;
+		left: 0;
+		height: 1px;
+		pointer-events: none;
+		background: linear-gradient(
+			to right,
+			transparent,
+			var(--color-border) 15%,
+			var(--color-border) 85%,
+			transparent
+		);
+	}
+
+	/* In stacked mode, sit on top of the 1px transparent border */
+	.hero-highlights::before {
+		top: -1px;
+	}
+
+	.hero-highlights::after,
+	.hero-highlight:not(:last-child)::after {
+		bottom: -1px;
+	}
+
+	@media (width < 780px) {
+		.hero-highlight {
+			position: relative;
+		}
+	}
+
 	@media (width >= 780px) {
-		.hero-highlights::before,
-		.hero-highlights::after {
-			content: "";
-			position: absolute;
-			right: 0;
-			left: 0;
-			height: 1px;
-			pointer-events: none;
-			background: linear-gradient(
-				to right,
-				transparent,
-				var(--color-border) 15%,
-				var(--color-border) 85%,
-				transparent
-			);
+		.hero-highlight:not(:last-child)::after {
+			content: none;
 		}
 
 		.hero-highlights::before {
