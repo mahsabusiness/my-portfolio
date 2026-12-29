@@ -1,0 +1,297 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { startProjectUrl } from '../config/site';
+
+interface Service {
+	number: string;
+	title: string;
+	items: string[];
+	media?: string;
+}
+
+const services: Service[] = [
+	{
+		number: '01',
+		title: 'Landing page design',
+		items: [
+			'One focused page built around a single goal',
+			'Clear message and one obvious next step',
+			'Custom visuals, no templates used',
+			'Designed to work on every screen',
+			'A fast way to launch or test a product',
+		],
+	},
+	{
+		number: '02',
+		title: 'Website design',
+		items: [
+			'Multi-page structure planned around your buyers',
+			'Conversion-first layouts on every page',
+			'Redesign of existing sites that no longer explain the product',
+			'Subtle, purposeful animation',
+			'Clear timeline from kickoff',
+		],
+	},
+	{
+		number: '03',
+		title: 'Product design',
+		items: [
+			"Dashboard and app screens in the website's style",
+			'Clear flows for onboarding and key tasks',
+			'Reusable design system',
+			'Developer-ready files',
+			'One consistent look from first visit to first use',
+		],
+	},
+	{
+		number: '04',
+		title: 'Website development',
+		items: [
+			'Pixel-accurate build of the approved design',
+			'Responsive on every device',
+			'Fast loading and SEO-ready',
+			'Clean, organized structure',
+			'Smooth handoff and launch support',
+		],
+	},
+];
+---
+
+<section id="services" class="py-16 md:py-22 lg:py-32">
+	<div class="page-container">
+		<SectionHeader eyebrow="What you get" title={'Design and development\nservices, in one place'} mobileAlign="left" />
+
+		<div class="mx-auto max-w-[1128px]" data-services>
+			{
+				services.map((service, index) => {
+					const buttonId = `service-button-${index + 1}`;
+					const panelId = `service-panel-${index + 1}`;
+					return (
+						<div class="service-item max-lg:cursor-pointer" data-service-item>
+							<h3>
+								<button
+									type="button"
+									id={buttonId}
+									class="service-trigger flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+									aria-expanded="false"
+									aria-controls={panelId}
+									data-service-trigger
+								>
+									<span class="flex min-w-0 items-baseline gap-3 md:gap-6">
+										<span class="shrink-0 text-h4 text-text-primary md:text-h3">{service.number}</span>
+										<span class="service-title min-w-0 text-h4 text-text-primary md:text-h3">{service.title}</span>
+									</span>
+									<span class="service-chevron flex size-10 shrink-0 items-center justify-center lg:size-14" aria-hidden="true">
+										<svg
+											class="w-6 lg:w-8"
+											viewBox="0 0 32 32"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2.5"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										>
+											<path d="M6 11l10 10 10-10" />
+										</svg>
+									</span>
+								</button>
+							</h3>
+
+							<div class="service-panel" id={panelId} role="region" aria-labelledby={buttonId}>
+								<div class="service-panel-inner">
+									<div class="flex flex-col gap-6 pt-6 lg:h-[380px] lg:flex-row lg:gap-10 lg:pt-10">
+										<div class="aspect-[510/340] w-full shrink-0 overflow-hidden rounded-xl bg-card md:rounded-2xl lg:aspect-auto lg:h-[340px] lg:w-[510px] lg:rounded-3xl">
+											{service.media && (
+												<img src={service.media} alt="" aria-hidden="true" loading="lazy" class="h-full w-full object-cover" />
+											)}
+										</div>
+										<div class="flex flex-col gap-6 lg:h-[340px] lg:flex-1 lg:justify-between lg:gap-0">
+											<ul class="flex flex-col gap-4">
+												{service.items.map((item) => (
+													<li class="flex items-start gap-3">
+														<svg class="mt-[3px] size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+															<circle cx="10" cy="10" r="10" fill="var(--color-accent-blue)" />
+															<path
+																d="M6 10.2l2.6 2.6L14 7.4"
+																stroke="white"
+																stroke-width="1.8"
+																stroke-linecap="round"
+																stroke-linejoin="round"
+															/>
+														</svg>
+														<span class="text-body-md text-text-primary">{item}</span>
+													</li>
+												))}
+											</ul>
+											<a
+												href={startProjectUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="inline-flex h-[46px] w-full items-center justify-center rounded-full border border-button-stroke bg-accent-blue px-6 text-button text-white min-[460px]:w-auto min-[460px]:self-start md:h-[50px]"
+											>
+												Start a project
+											</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					);
+				})
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.service-item {
+		box-sizing: border-box;
+		border: 1px solid transparent;
+		border-bottom-color: var(--color-border);
+		padding: 20px;
+		transition:
+			padding 300ms ease,
+			border-color 300ms ease,
+			border-radius 300ms ease,
+			box-shadow 300ms ease;
+	}
+
+	.service-item:not(.is-open) {
+		min-height: 88px;
+	}
+
+	.service-item:last-child {
+		border-bottom-color: transparent;
+	}
+
+	/* Hide the dividers directly above and below an open card */
+	.service-item:has(+ .service-item.is-open) {
+		border-bottom-color: transparent;
+	}
+
+	.service-title {
+		white-space: nowrap;
+	}
+
+	.service-trigger {
+		transition: padding 300ms ease;
+	}
+
+	.service-chevron {
+		color: var(--color-accent-blue);
+		transition: transform 300ms ease;
+	}
+
+	.service-item.is-open {
+		border-color: var(--color-border);
+		border-radius: 20px;
+		padding: 20px 20px 16px;
+		background-color: var(--color-bg);
+		box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+	}
+
+	.service-item.is-open .service-chevron {
+		transform: rotate(180deg);
+	}
+
+	.service-panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 300ms ease;
+	}
+
+	.service-item.is-open .service-panel {
+		grid-template-rows: 1fr;
+	}
+
+	.service-panel-inner {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	@media (width < 380px) {
+		.service-title {
+			white-space: normal;
+		}
+	}
+
+	@media (width >= 48rem) {
+		.service-title {
+			white-space: normal;
+		}
+
+		.service-item:not(.is-open) {
+			min-height: 96px;
+		}
+
+		.service-item {
+			padding: 32px;
+		}
+
+		.service-item.is-open {
+			border-radius: 24px;
+			padding: 32px;
+			box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
+		}
+	}
+
+	@media (width >= 64rem) {
+		.service-item:not(.is-open) {
+			height: 154px;
+			min-height: 0;
+		}
+
+		.service-item {
+			padding: 48px 40px;
+		}
+
+		.service-trigger {
+			height: 56px;
+		}
+
+		.service-item.is-open {
+			border-radius: 32px;
+			padding: 48px 40px 40px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.service-item,
+		.service-trigger,
+		.service-chevron,
+		.service-panel {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const items = [...document.querySelectorAll('[data-service-item]')];
+
+	function setOpen(item: Element, open: boolean) {
+		item.classList.toggle('is-open', open);
+		item.querySelector('[data-service-trigger]')?.setAttribute('aria-expanded', String(open));
+		item.querySelector('.service-panel')?.toggleAttribute('inert', !open);
+	}
+
+	items.forEach((item) => setOpen(item, false));
+
+	const desktopQuery = window.matchMedia('(width >= 64rem)');
+
+	function toggle(item: Element) {
+		const willOpen = !item.classList.contains('is-open');
+		items.forEach((other) => setOpen(other, false));
+		if (willOpen) setOpen(item, true);
+	}
+
+	items.forEach((item) => {
+		item.addEventListener('click', (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			if (target.closest('a')) return;
+			if (window.getSelection()?.toString()) return;
+			if (desktopQuery.matches && !target.closest('[data-service-trigger]')) return;
+			toggle(item);
+		});
+	});
+</script>
