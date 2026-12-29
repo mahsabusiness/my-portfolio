@@ -6,6 +6,12 @@ const slides = [
 	{ src: '/images/hero-project-2.png', alt: 'Taskio project preview' },
 	{ src: '/images/hero-project-3.png', alt: 'AvatarAI project preview' },
 ];
+
+const highlights = [
+	{ src: '/images/strategy.svg', text: 'Strategy Before Pixels' },
+	{ src: '/images/users.svg', text: 'Designed Around Your Users' },
+	{ src: '/images/rocket.svg', text: 'Seamless Design to Launch' },
+];
 ---
 
 <section id="hero" class="px-4 pt-10 pb-[72px] md:pt-12 lg:px-0 lg:pt-[64px]">
@@ -35,7 +41,7 @@ const slides = [
 		</div>
 	</div>
 
-	<div class="relative mt-[40px] -mx-4 w-[calc(100%+2rem)] overflow-x-clip overflow-y-visible md:mt-[48px] lg:mx-0 lg:mt-[56px] lg:w-full" data-hero-slider>
+	<div class="relative mt-[48px] -mx-4 w-[calc(100%+2rem)] overflow-x-clip overflow-y-visible md:mt-[48px] lg:mx-0 lg:mt-[56px] lg:w-full" data-hero-slider>
 		<div
 			class="relative mx-auto h-[calc(min(888px,100vw-32px)*617/888)] w-full touch-pan-y select-none lg:h-[617px]"
 			data-hero-stage
@@ -57,6 +63,19 @@ const slides = [
 			}
 		</div>
 	</div>
+
+	<ul
+		class="hero-highlights relative mx-auto mt-[64px] flex max-w-[1128px] flex-col divide-y divide-border border-y border-border md:mt-[72px] min-[780px]:flex-row min-[780px]:divide-x min-[780px]:divide-y-0 min-[780px]:border-y-0 min-[1024px]:max-[1159px]:mx-4"
+	>
+		{
+			highlights.map((highlight) => (
+				<li class="hero-highlight flex items-center gap-2 px-4 py-5 min-[780px]:flex-[1_1_auto] min-[780px]:justify-center">
+					<img src={highlight.src} alt="" width="24" height="24" class="hero-highlight-icon size-5 shrink-0" />
+					<span class="hero-highlight-text whitespace-nowrap text-[16px] leading-[22px] text-text-primary">{highlight.text}</span>
+				</li>
+			))
+		}
+	</ul>
 
 	<dialog
 		class="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none items-center justify-center border-0 bg-transparent p-0 opacity-100 transition-opacity duration-200 open:flex backdrop:bg-black/80 motion-reduce:transition-none motion-reduce:duration-0"
@@ -176,6 +195,51 @@ const slides = [
 	@media (prefers-reduced-motion: reduce) {
 		.hero-slide {
 			transition: none;
+		}
+	}
+
+	@media (width >= 780px) {
+		.hero-highlights::before,
+		.hero-highlights::after {
+			content: "";
+			position: absolute;
+			right: 0;
+			left: 0;
+			height: 1px;
+			pointer-events: none;
+			background: linear-gradient(
+				to right,
+				transparent,
+				var(--color-border) 15%,
+				var(--color-border) 85%,
+				transparent
+			);
+		}
+
+		.hero-highlights::before {
+			top: 0;
+		}
+
+		.hero-highlights::after {
+			bottom: 0;
+		}
+
+		.hero-highlight {
+			gap: clamp(6px, calc(6px + 2 * (100vw - 780px) / 380), 8px);
+			padding: clamp(20px, calc(20px + 12 * (100vw - 780px) / 380), 32px)
+				clamp(12px, calc(12px + 36 * (100vw - 780px) / 380), 48px);
+		}
+
+		.hero-highlight-icon {
+			width: clamp(20px, calc(20px + 4 * (100vw - 780px) / 380), 24px);
+			height: clamp(20px, calc(20px + 4 * (100vw - 780px) / 380), 24px);
+		}
+
+		.hero-highlight-text {
+			font-family: var(--font-body);
+			font-size: clamp(16px, calc(16px + 4 * (100vw - 780px) / 380), 20px);
+			font-weight: 400;
+			line-height: 1.4;
 		}
 	}
 </style>
