@@ -1,0 +1,77 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+const problems = [
+	{
+		image: '/images/problem-dont-get-it.svg',
+		width: 253,
+		height: 164,
+		widthClass: 'w-[75.3%]',
+		title: "Visitors don't get it",
+		description:
+			"The product is strong, but the page doesn't explain it in a few seconds. Visitors scroll, squint, and leave.",
+	},
+	{
+		image: '/images/problem-value-hidden.svg',
+		width: 274,
+		height: 204,
+		widthClass: 'w-[81.5%]',
+		title: 'The value stays hidden',
+		description:
+			"Features pile up while the one reason to buy never gets said. Buyers can't tell why this beats the alternative.",
+	},
+	{
+		image: '/images/problem-next-step.svg',
+		width: 256,
+		height: 169,
+		widthClass: 'w-[76.2%]',
+		title: 'The next step is unclear',
+		description:
+			"Visitors are interested but don't know what to do next. No clear CTA and no obvious path forward, so they leave.",
+	},
+];
+---
+
+<section id="problem" class="pt-12 pb-16 md:pt-16 md:pb-22 lg:pt-24 lg:pb-32">
+	<div class="page-container">
+		<SectionHeader eyebrow="The problem" title={'A confusing website\ncosts you customers'} />
+
+		<ul class="grid gap-4 lg:grid-cols-3 lg:gap-6">
+			{
+				problems.map((problem) => (
+					<li class="problem-card rounded-[20px] border border-border bg-bg p-3 shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.08)]">
+						<div class="flex aspect-[336/237] w-full items-center justify-center overflow-hidden rounded-2xl border border-border bg-card">
+							<img
+								src={problem.image}
+								alt=""
+								aria-hidden="true"
+								width={problem.width}
+								height={problem.height}
+								loading="lazy"
+								class:list={['h-auto object-contain', problem.widthClass]}
+							/>
+						</div>
+						<div class="px-3 py-6">
+							<h3 class="problem-title text-h4 text-text-primary">{problem.title}</h3>
+							<p class="mt-3 text-body-md text-text-secondary max-lg:font-normal">{problem.description}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	@media (width >= 64rem) {
+		.problem-card {
+			container-type: inline-size;
+		}
+
+		.problem-title {
+			font-size: min(30px, 8.3cqw);
+			line-height: 36px;
+			white-space: nowrap;
+		}
+	}
+</style>

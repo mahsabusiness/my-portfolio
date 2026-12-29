@@ -1,0 +1,416 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { startProjectUrl } from '../config/site';
+
+const swatches = ['#1A1A1A', '#333333', '#4D4D4D', '#666666'];
+
+const buttons = [
+	'border-button-stroke bg-accent-blue text-white',
+	'border-accent-blue bg-[#1A1A1A] text-accent-blue',
+	'border-border bg-[#262626] text-white',
+	'border-border bg-[#333333] text-[#999999]',
+	'border-border bg-[#1A1A1A] text-[#4C4C4C]',
+];
+
+// Line start x positions in solution-signup-lines.svg (viewBox width 289)
+const avatarStarts = [0.5, 96.5, 192.5, 288.5];
+
+const bars = [75, 93, 66, 156, 51, 85, 75, 93, 51];
+---
+
+<section id="solution" class="dark bg-bg py-16 text-text-primary md:py-22 lg:py-32">
+	<div class="page-container">
+		<SectionHeader eyebrow="The solution" title={'A focused website\nmade for your buyers'} />
+
+		<div class="flex flex-col gap-4 min-[900px]:gap-6">
+			<div class="grid gap-4 min-[900px]:grid-cols-[648fr_456fr] min-[900px]:gap-6">
+				<!-- Card A -->
+				<article class="flex flex-col-reverse rounded-[20px] border border-border bg-card p-6 min-[900px]:flex-col lg:h-[390px]">
+					<div class="max-[900px]:pt-6 max-md:pt-10">
+						<h3 class="text-h4 text-text-primary">Look credible from day one</h3>
+						<p class="mt-3 text-body-md text-text-secondary max-lg:font-normal">
+							A polished, consistent design makes a young product feel established to buyers and partners.
+						</p>
+					</div>
+					<div class="art flex flex-1 items-center justify-center min-[900px]:pt-6">
+						<div class="art-scale art-a">
+							<div class="art-canvas flex flex-col items-center gap-7">
+								<div class="flex items-center gap-4">
+									{
+										swatches.map((color) => (
+											<div
+												class="flex size-[86px] items-center justify-center rounded-[14px] border border-border"
+												data-anim="swatch"
+											>
+												<span class="size-[60px] rounded-full" />
+											</div>
+										))
+									}
+									<span class="art-aa font-heading text-[136px] leading-none font-semibold" data-anim="aa">Aa</span>
+								</div>
+								<div class="flex gap-4">
+									{
+										buttons.map((classes) => (
+											<span
+												class:list={[
+													'flex h-11 w-[100px] items-center justify-center rounded-lg border text-button',
+													classes,
+												]}
+												data-anim="btn"
+											>
+												Buttons
+											</span>
+										))
+									}
+								</div>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- Card B -->
+				<article class="flex flex-col-reverse rounded-[20px] border border-border bg-card p-6 min-[900px]:flex-col lg:h-[390px]">
+					<div class="max-[900px]:pt-6">
+						<h3 class="text-h4 text-text-primary">Get understood in seconds</h3>
+						<p class="mt-3 text-body-md text-text-secondary max-lg:font-normal">
+							Visitors see what the product does and who it's for right away, so more of them stay and ask for a demo.
+						</p>
+					</div>
+					<div class="art flex flex-1 items-center justify-center min-[900px]:pt-6">
+						<div class="art-scale art-b">
+							<div class="art-canvas flex flex-col items-center gap-7">
+								<span
+									class="inline-flex h-8 items-center gap-2 rounded-full border border-border bg-card-strong px-3 text-body-sm text-white"
+									data-anim="pill"
+								>
+									<span class="size-3.5 rounded-full border-2 border-dashed border-accent-blue" data-anim="spinner"></span>
+									Scanning in a few seconds
+								</span>
+								<div class="relative">
+									<img src="/images/solution-scan-page.svg" alt="" aria-hidden="true" width="297" height="141" loading="lazy" class="block" />
+									<span
+										class="absolute top-[34%] left-1/2 h-1.5 w-[327px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent-blue shadow-[0_0_16px_rgba(59,91,255,0.6)]"
+										data-anim="scan-line"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+
+			<div class="grid gap-4 min-[900px]:grid-cols-[456fr_648fr] min-[900px]:gap-6">
+				<!-- Card C -->
+				<article class="flex flex-col-reverse rounded-[20px] border border-border bg-card p-6 lg:h-[390px]">
+					<div class="pt-6">
+						<h3 class="text-h4 text-text-primary">Turn visits into sign-ups</h3>
+						<p class="mt-3 text-body-md text-text-secondary max-lg:font-normal">
+							One clear next step on every page means fewer visitors leave without acting.
+						</p>
+					</div>
+					<div class="art flex flex-1 items-center justify-center">
+						<div class="art-scale art-c">
+							<div class="art-canvas">
+								<div class="relative h-10">
+									{
+										avatarStarts.map((x, index) => (
+											<img
+												src={`/images/solution-avatar-${index + 1}.png`}
+												alt=""
+												aria-hidden="true"
+												width="40"
+												height="40"
+												loading="lazy"
+												class="absolute top-0 size-10 -translate-x-1/2 rounded-full object-cover"
+												data-anim="avatar"
+											/>
+										))
+									}
+								</div>
+								<img
+									src="/images/solution-signup-lines.svg"
+									alt=""
+									aria-hidden="true"
+									width="289"
+									height="134"
+									loading="lazy"
+									class="block w-full"
+									data-anim="signup"
+								/>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- Card D -->
+				<article class="flex flex-col-reverse rounded-[20px] border border-border bg-card p-6 lg:h-[390px]">
+					<div class="pt-6">
+						<h3 class="text-h4 text-text-primary">Win the comparison</h3>
+						<p class="mt-3 text-body-md text-text-secondary max-lg:font-normal">
+							The main reason to choose the product comes first, so buyers pick it over the alternatives.
+						</p>
+					</div>
+					<div class="art flex flex-1 items-center justify-center">
+						<div class="art-scale art-d">
+							<div class="art-canvas relative flex h-[200px] items-end gap-[17px]">
+								<span class="absolute inset-x-0 bottom-[129px] border-t border-dashed border-border" data-anim="line"></span>
+								{
+									bars.map((height, index) => (
+										<span
+											class:list={['art-bar relative w-9 rounded-t-lg', index === 3 && 'art-bar-hl']}
+											data-anim={index === 3 ? 'bar-hl' : 'bar'}
+										/>
+									))
+								}
+								<span
+									class="absolute bottom-[168px] left-[186px] rounded-lg border border-border bg-[#232323] px-2.5 py-1.5 text-label whitespace-nowrap text-text-primary uppercase"
+									data-anim="label">Your product</span
+								>
+							</div>
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+
+		<!-- CTA -->
+		<div
+			class="mt-16 flex flex-col items-center justify-center rounded-[20px] border border-border bg-card px-4 py-14 text-center md:mt-22 md:px-6 lg:mx-auto lg:mt-[136px] lg:h-[390px] lg:max-w-[950px] lg:p-0"
+		>
+			<p class="text-body-md font-semibold text-text-secondary">Your next stage starts here</p>
+			<h2 class="cta-title mt-4 text-h3 text-text-primary">
+				<span class="whitespace-nowrap">Give your product the</span> <br /><span class="whitespace-nowrap">website it deserves</span>
+			</h2>
+			<a
+				href={startProjectUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mt-10 inline-flex h-[46px] items-center justify-center rounded-full border-[5px] border-[#DBDBD6] bg-[#F9F9F6] px-5 text-button text-[#0B0B0C] md:h-[50px]"
+			>
+				Start a project
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* Each illustration scales with its card: 1 design px = 1% of the design width, capped at 1px */
+	.art {
+		container-type: inline-size;
+	}
+
+	.art-scale {
+		width: 100%;
+		max-width: calc(var(--design-w) * 1px);
+		--u: min(1px, calc(100cqw / var(--design-w)));
+	}
+
+	.art-canvas {
+		width: calc(var(--design-w) * var(--u));
+	}
+
+	.art-a {
+		--design-w: 576;
+	}
+
+	.art-b {
+		--design-w: 327;
+	}
+
+	.art-c {
+		--design-w: 289;
+	}
+
+	.art-d {
+		--design-w: 460;
+	}
+
+	/* Card A */
+	.art-a .art-canvas {
+		gap: calc(28 * var(--u));
+	}
+
+	.art-a .art-canvas > div {
+		gap: calc(16 * var(--u));
+	}
+
+	.art-a [data-anim='swatch'] {
+		width: calc(86 * var(--u));
+		height: calc(86 * var(--u));
+		border-width: calc(1 * var(--u));
+		border-radius: calc(14 * var(--u));
+	}
+
+	.art-a [data-anim='swatch'] span {
+		width: calc(60 * var(--u));
+		height: calc(60 * var(--u));
+	}
+
+	.art-a [data-anim='swatch']:nth-child(1) span {
+		background-color: #1a1a1a;
+	}
+
+	.art-a [data-anim='swatch']:nth-child(2) span {
+		background-color: #333333;
+	}
+
+	.art-a [data-anim='swatch']:nth-child(3) span {
+		background-color: #4d4d4d;
+	}
+
+	.art-a [data-anim='swatch']:nth-child(4) span {
+		background-color: #666666;
+	}
+
+	.art-aa {
+		font-size: calc(136 * var(--u));
+		background: linear-gradient(to bottom, #646468, #1f1f1f);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.art-a [data-anim='btn'] {
+		width: calc(100 * var(--u));
+		height: calc(44 * var(--u));
+		border-width: calc(1 * var(--u));
+		border-radius: calc(8 * var(--u));
+		font-size: calc(15 * var(--u));
+		line-height: calc(20 * var(--u));
+	}
+
+	/* Card B */
+	.art-b .art-canvas {
+		gap: calc(28 * var(--u));
+	}
+
+	.art-b [data-anim='pill'] {
+		height: calc(32 * var(--u));
+		gap: calc(8 * var(--u));
+		padding-inline: calc(12 * var(--u));
+		font-size: calc(14 * var(--u));
+		line-height: calc(22 * var(--u));
+	}
+
+	.art-b [data-anim='spinner'] {
+		width: calc(14 * var(--u));
+		height: calc(14 * var(--u));
+		border-width: calc(2 * var(--u));
+	}
+
+	.art-b img {
+		width: calc(297 * var(--u));
+		height: auto;
+	}
+
+	.art-b [data-anim='scan-line'] {
+		width: calc(327 * var(--u));
+		height: calc(6 * var(--u));
+		box-shadow: 0 0 calc(16 * var(--u)) rgba(59, 91, 255, 0.6);
+	}
+
+	/* Card C */
+	.art-c [data-anim='avatar'] {
+		width: calc(40 * var(--u));
+		height: calc(40 * var(--u));
+	}
+
+	.art-c .art-canvas > div {
+		height: calc(40 * var(--u));
+	}
+
+	/* Line start positions in the 289px wide SVG */
+	.art-c [data-anim='avatar']:nth-child(1) {
+		left: 0.173%;
+	}
+
+	.art-c [data-anim='avatar']:nth-child(2) {
+		left: 33.391%;
+	}
+
+	.art-c [data-anim='avatar']:nth-child(3) {
+		left: 66.609%;
+	}
+
+	.art-c [data-anim='avatar']:nth-child(4) {
+		left: 99.827%;
+	}
+
+	/* Card D */
+	.art-d .art-canvas {
+		height: calc(200 * var(--u));
+		gap: calc(17 * var(--u));
+	}
+
+	.art-bar {
+		width: calc(36 * var(--u));
+		border-radius: calc(8 * var(--u)) calc(8 * var(--u)) 0 0;
+		background: linear-gradient(to bottom, #232323, #141416);
+	}
+
+	.art-bar-hl {
+		background: linear-gradient(to bottom, #3b5bff, #141416);
+	}
+
+	/* The dashed line is the first child, so bars are children 2 to 10 */
+	.art-bar:nth-child(2),
+	.art-bar:nth-child(8) {
+		height: calc(75 * var(--u));
+	}
+
+	.art-bar:nth-child(3),
+	.art-bar:nth-child(9) {
+		height: calc(93 * var(--u));
+	}
+
+	.art-bar:nth-child(4) {
+		height: calc(66 * var(--u));
+	}
+
+	.art-bar:nth-child(5) {
+		height: calc(156 * var(--u));
+	}
+
+	.art-bar:nth-child(6),
+	.art-bar:nth-child(10) {
+		height: calc(51 * var(--u));
+	}
+
+	.art-bar:nth-child(7) {
+		height: calc(85 * var(--u));
+	}
+
+	.art-d [data-anim='line'] {
+		bottom: calc(129 * var(--u));
+		border-top-width: calc(1 * var(--u));
+	}
+
+	.art-d [data-anim='label'] {
+		bottom: calc(168 * var(--u));
+		left: calc(186 * var(--u));
+		padding: calc(6 * var(--u)) calc(10 * var(--u));
+		border-width: calc(1 * var(--u));
+		border-radius: calc(8 * var(--u));
+		font-size: calc(13 * var(--u));
+		line-height: calc(16 * var(--u));
+	}
+
+	/* Keeps each nowrap CTA title line inside the card on narrow screens */
+	.cta-title {
+		font-size: clamp(22px, 7.2vw, 28px);
+		line-height: 1.22;
+	}
+
+	@media (width >= 48rem) {
+		.cta-title {
+			font-size: 36px;
+			line-height: 42px;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.cta-title {
+			font-size: 48px;
+			line-height: 56px;
+		}
+	}
+</style>

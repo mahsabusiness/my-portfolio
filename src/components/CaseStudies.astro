@@ -53,11 +53,11 @@ import SectionHeader from './SectionHeader.astro';
 				caseStudies.map((study, index) => (
 					<article
 						class:list={[
-							'flex w-full flex-col-reverse gap-6 rounded-2xl bg-bg px-4 pt-4 pb-8 inset-ring inset-ring-border shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:rounded-[20px] md:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] md:max-[870px]:px-6 md:max-[870px]:pt-6 md:max-[870px]:pb-10 min-[870px]:items-stretch min-[870px]:gap-0 min-[870px]:p-6 lg:rounded-3xl lg:p-8',
+							'flex w-full flex-col-reverse gap-6 rounded-2xl bg-bg p-3 inset-ring inset-ring-border shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:rounded-[20px] md:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] min-[870px]:items-stretch min-[870px]:gap-0 min-[870px]:p-6 lg:rounded-3xl lg:p-8',
 							index % 2 === 1 ? 'min-[870px]:flex-row-reverse' : 'min-[870px]:flex-row',
 						]}
 					>
-						<div class="flex min-w-0 flex-1 flex-col justify-between gap-6 min-[870px]:gap-0 min-[870px]:px-6 min-[870px]:max-[929px]:pb-0 min-[930px]:pb-6">
+						<div class="flex min-w-0 flex-1 flex-col justify-between gap-6 max-[870px]:px-3 max-[870px]:pb-6 min-[870px]:gap-0 min-[870px]:px-6 min-[870px]:max-[929px]:pb-0 min-[930px]:pb-6">
 							<div>
 								<h3 class="text-h3 text-text-primary">{study.title}</h3>
 								{/* Clips the dot before the first tag on each line */}

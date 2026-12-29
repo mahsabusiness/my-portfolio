@@ -3,6 +3,7 @@
 @theme static {
   --color-bg: #ffffff;
   --color-card: #f9f9f6;
+  --color-card-strong: #F0F0EA;
   --color-text-primary: #0b0b0c;
   --color-text-secondary: #5f5f63;
   --color-border: #dbdbd6;
@@ -17,6 +18,7 @@
 .dark {
   --color-bg: #0a0a0b;
   --color-card: #141416;
+  --color-card-strong: #1C1C1F;
   --color-text-primary: #ffffff;
   --color-text-secondary: #bebec1;
   --color-border: #29292e;
