@@ -1,0 +1,451 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import SectionHeader from './SectionHeader.astro';
+
+function publicImage(src: string) {
+	return existsSync(join(process.cwd(), 'public', src.replace(/^\//, ''))) ? src : '';
+}
+
+function initials(name: string) {
+	return name
+		.split(' ')
+		.filter(Boolean)
+		.slice(0, 2)
+		.map((part) => part[0]?.toUpperCase() ?? '')
+		.join('');
+}
+
+const testimonials = [
+	{
+		name: 'Rana Asad',
+		role: 'Developer',
+		avatar: publicImage('/images/testimonial-1.png'),
+		quote:
+			'Mahsa has a great eye for detail. Communication was smooth throughout the project, and the final design felt clean, modern, and thoughtfully put together.',
+	},
+	// Placeholder 2 — replace later
+	{
+		name: 'Daniel Moore',
+		role: 'Product Manager',
+		avatar: '',
+		quote:
+			'The new website explained our product clearly from the first scroll. The process was organized, feedback was quick, and the final result was exactly what we needed.',
+	},
+	// Placeholder 3 — replace later
+	{
+		name: 'Sara Lindqvist',
+		role: 'Founder',
+		avatar: '',
+		quote:
+			'Working together felt effortless. Clear updates, thoughtful design decisions, and a landing page that finally made our offer easy to understand.',
+	},
+];
+
+const starPath =
+	'M10 1.6l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 13.58 5.3 16.05l.9-5.23-3.8-3.7 5.25-.76L10 1.6z';
+---
+
+<section id="testimonials" class="overflow-x-clip pt-12 pb-16 md:pt-16 md:pb-22 lg:pt-24 lg:pb-32">
+	<div class="page-container">
+		<SectionHeader eyebrow="Testimonials" title="What clients say" />
+
+		<div
+			class="testimonial-stage relative mx-auto w-full max-w-[476px] max-[499px]:max-w-none"
+			tabindex="0"
+			role="group"
+			aria-roledescription="carousel"
+			aria-label="Client testimonials"
+			aria-live="off"
+		>
+			<div class="testimonial-stack relative grid">
+				<div class="testimonial-dots absolute top-[22px] left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5" data-anim="dots">
+					{
+						testimonials.map((_, index) => (
+							<button
+								type="button"
+								class="testimonial-dot inline-flex size-6 items-center justify-center"
+								aria-label={`Show testimonial ${index + 1}`}
+								aria-current={index === 0 ? 'true' : undefined}
+								data-dot={index}
+							>
+								<span class="size-2 rounded-full"></span>
+							</button>
+						))
+					}
+				</div>
+
+				{
+					testimonials.map((item, index) => {
+						const slot = index;
+						return (
+							<article
+								class="testimonial-card relative flex min-h-0 flex-col rounded-[24px] border border-border bg-card p-6 pt-[78px] text-left lg:min-h-[320px] lg:p-8 lg:pt-[78px]"
+								data-anim="card"
+								data-index={index}
+								data-slot={slot}
+								aria-hidden={index === 0 ? undefined : 'true'}
+								inert={index === 0 ? undefined : true}
+							>
+								<span class="testimonial-tape testimonial-tape-left" data-anim="tape" aria-hidden="true"></span>
+								<span class="testimonial-tape testimonial-tape-right" data-anim="tape" aria-hidden="true"></span>
+
+								<div class="flex items-center gap-1" data-anim="stars" role="img" aria-label="5 out of 5 stars">
+									{Array.from({ length: 5 }).map(() => (
+										<svg class="size-5 shrink-0" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+											<path d={starPath} fill="var(--color-star)"></path>
+										</svg>
+									))}
+								</div>
+
+								<p class="mt-4 text-body-md text-text-secondary">{item.quote}</p>
+
+								<div class="mt-auto flex items-center justify-between pt-6">
+									<div class="flex items-center gap-3">
+										{item.avatar ? (
+											<img
+												src={item.avatar}
+												alt=""
+												width="44"
+												height="44"
+												class="size-11 shrink-0 rounded-full object-cover"
+											/>
+										) : (
+											<span class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-card-strong text-body-sm font-semibold text-text-primary">
+												{initials(item.name)}
+											</span>
+										)}
+										<div>
+											<p class="text-body-lg text-text-primary">{item.name}</p>
+											<p class="text-body-sm text-text-secondary">{item.role}</p>
+										</div>
+									</div>
+									<svg
+										class="size-6 shrink-0 text-text-primary"
+										width="24"
+										height="24"
+										viewBox="0 0 24 24"
+										fill="currentColor"
+										aria-hidden="true"
+									>
+										<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+									</svg>
+								</div>
+							</article>
+						);
+					})
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.testimonial-stage {
+		padding-top: 16px;
+		padding-bottom: 16px;
+		outline: none;
+	}
+
+	.testimonial-stage:focus-visible {
+		outline: 2px solid var(--color-accent-blue);
+		outline-offset: 4px;
+		border-radius: 24px;
+	}
+
+	.testimonial-stack {
+		grid-template-areas: 'stack';
+	}
+
+	.testimonial-card {
+		grid-area: stack;
+		transform-origin: center center;
+		box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
+		transition:
+			transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+			box-shadow 500ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.testimonial-card[data-slot='0'] {
+		z-index: 3;
+		transform: none;
+		box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.16);
+	}
+
+	.testimonial-card[data-slot='1'] {
+		z-index: 2;
+		transform: translateY(6px) rotate(-4deg);
+		pointer-events: none;
+	}
+
+	.testimonial-card[data-slot='2'] {
+		z-index: 1;
+		transform: translateY(12px) rotate(4deg);
+		pointer-events: none;
+	}
+
+	.testimonial-card.is-leaving-next {
+		z-index: 4;
+		transform: translateX(-40px) rotate(-6deg);
+	}
+
+	.testimonial-card.is-leaving-prev {
+		z-index: 4;
+		transform: translateX(40px) rotate(6deg);
+	}
+
+	.testimonial-card.is-leaving-next.is-dropping,
+	.testimonial-card.is-leaving-prev.is-dropping {
+		z-index: 0;
+	}
+
+	.testimonial-dot span {
+		background-color: var(--color-border);
+	}
+
+	.testimonial-dot[aria-current='true'] span {
+		background-color: var(--color-text-secondary);
+		opacity: 0.5;
+	}
+
+	.testimonial-tape {
+		position: absolute;
+		width: 64px;
+		height: 22px;
+		background: color-mix(in srgb, var(--color-accent-blue) 24%, white);
+		opacity: 0.9;
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+		pointer-events: none;
+		clip-path: polygon(
+			6% 0,
+			94% 0,
+			100% 28%,
+			94% 50%,
+			100% 72%,
+			94% 100%,
+			6% 100%,
+			0 72%,
+			6% 50%,
+			0 28%
+		);
+	}
+
+	.testimonial-tape-left {
+		top: -11px;
+		left: -20px;
+		transform: rotate(35deg);
+	}
+
+	.testimonial-tape-right {
+		top: -11px;
+		right: -20px;
+		transform: rotate(-35deg);
+	}
+
+	@media (width < 48rem) {
+		.testimonial-card[data-slot='0'] {
+			box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.14);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.testimonial-card {
+			transition: opacity 150ms ease;
+		}
+
+		.testimonial-card.is-leaving-next,
+		.testimonial-card.is-leaving-prev {
+			transform: none;
+			opacity: 0;
+		}
+	}
+</style>
+
+<script>
+	const section = document.querySelector('#testimonials');
+	const stage = section?.querySelector('.testimonial-stage');
+	const cards = [...(stage?.querySelectorAll('.testimonial-card') ?? [])];
+	const dots = [...(stage?.querySelectorAll('.testimonial-dot') ?? [])];
+	const count = cards.length;
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	let active = 0;
+	let animating = false;
+	let hovering = false;
+	let focused = false;
+	let visible = false;
+	let timer = 0;
+	let pointerId = null;
+	let pointerStartX = 0;
+
+	function slotFor(index) {
+		return (index - active + count) % count;
+	}
+
+	function autoplayAllowed() {
+		return !reduceMotion.matches && visible && !hovering && !focused && !animating;
+	}
+
+	function updateLiveRegion() {
+		if (!(stage instanceof HTMLElement)) return;
+		stage.setAttribute('aria-live', autoplayAllowed() ? 'off' : 'polite');
+	}
+
+	function applySlots() {
+		cards.forEach((card, index) => {
+			const slot = slotFor(index);
+			card.setAttribute('data-slot', String(slot));
+			card.classList.remove('is-leaving-next', 'is-leaving-prev', 'is-dropping');
+			if (slot === 0) {
+				card.removeAttribute('aria-hidden');
+				card.removeAttribute('inert');
+			} else {
+				card.setAttribute('aria-hidden', 'true');
+				card.setAttribute('inert', '');
+			}
+		});
+
+		dots.forEach((dot, index) => {
+			if (index === active) dot.setAttribute('aria-current', 'true');
+			else dot.removeAttribute('aria-current');
+		});
+	}
+
+	function stopAutoplay() {
+		if (timer) {
+			window.clearInterval(timer);
+			timer = 0;
+		}
+	}
+
+	function startAutoplay() {
+		stopAutoplay();
+		updateLiveRegion();
+		if (!autoplayAllowed()) return;
+		timer = window.setInterval(() => goTo((active + 1) % count, 'next'), 6000);
+	}
+
+	function goTo(nextIndex, direction) {
+		if (!(stage instanceof HTMLElement) || animating || nextIndex === active || count < 2) return;
+
+		const previous = active;
+		const leaving = cards[previous];
+		active = nextIndex;
+		animating = true;
+		stopAutoplay();
+		updateLiveRegion();
+
+		const duration = reduceMotion.matches ? 150 : 500;
+		const mid = reduceMotion.matches ? 75 : 250;
+
+		cards.forEach((card, index) => {
+			if (index === previous) return;
+			const slot = slotFor(index);
+			card.setAttribute('data-slot', String(slot));
+			if (slot === 0) {
+				card.removeAttribute('aria-hidden');
+				card.removeAttribute('inert');
+			} else {
+				card.setAttribute('aria-hidden', 'true');
+				card.setAttribute('inert', '');
+			}
+		});
+
+		leaving?.classList.add(direction === 'next' ? 'is-leaving-next' : 'is-leaving-prev');
+		leaving?.setAttribute('aria-hidden', 'true');
+		leaving?.setAttribute('inert', '');
+
+		dots.forEach((dot, index) => {
+			if (index === active) dot.setAttribute('aria-current', 'true');
+			else dot.removeAttribute('aria-current');
+		});
+
+		window.setTimeout(() => {
+			leaving?.classList.add('is-dropping');
+		}, mid);
+
+		window.setTimeout(() => {
+			applySlots();
+			animating = false;
+			startAutoplay();
+		}, duration);
+	}
+
+	dots.forEach((dot) => {
+		dot.addEventListener('click', () => {
+			const index = Number(dot.getAttribute('data-dot'));
+			if (Number.isNaN(index) || index === active) return;
+			const forward = (index - active + count) % count;
+			const backward = (active - index + count) % count;
+			goTo(index, forward <= backward ? 'next' : 'prev');
+		});
+	});
+
+	stage?.addEventListener('keydown', (event) => {
+		if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			goTo((active + 1) % count, 'next');
+		} else if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			goTo((active - 1 + count) % count, 'prev');
+		}
+	});
+
+	stage?.addEventListener('pointerdown', (event) => {
+		if (!(event instanceof PointerEvent) || event.button !== 0) return;
+		if (event.target instanceof Element && event.target.closest('.testimonial-dot')) return;
+		pointerId = event.pointerId;
+		pointerStartX = event.clientX;
+	});
+
+	stage?.addEventListener('pointerup', (event) => {
+		if (!(event instanceof PointerEvent) || event.pointerId !== pointerId) return;
+		const delta = event.clientX - pointerStartX;
+		pointerId = null;
+		if (Math.abs(delta) <= 40) return;
+		if (delta < 0) goTo((active + 1) % count, 'next');
+		else goTo((active - 1 + count) % count, 'prev');
+	});
+
+	stage?.addEventListener('pointercancel', () => {
+		pointerId = null;
+	});
+
+	stage?.addEventListener('mouseenter', () => {
+		hovering = true;
+		startAutoplay();
+	});
+
+	stage?.addEventListener('mouseleave', () => {
+		hovering = false;
+		startAutoplay();
+	});
+
+	stage?.addEventListener('focusin', () => {
+		focused = true;
+		startAutoplay();
+	});
+
+	stage?.addEventListener('focusout', (event) => {
+		if (event.relatedTarget instanceof Node && stage.contains(event.relatedTarget)) return;
+		focused = false;
+		startAutoplay();
+	});
+
+	reduceMotion.addEventListener('change', startAutoplay);
+
+	if (section instanceof HTMLElement) {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				visible = entries.some((entry) => entry.isIntersecting);
+				startAutoplay();
+			},
+			{ threshold: 0.35 },
+		);
+		observer.observe(section);
+	}
+
+	applySlots();
+	updateLiveRegion();
+</script>

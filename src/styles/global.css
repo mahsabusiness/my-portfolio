@@ -10,6 +10,7 @@
   --color-button-stroke: #0a32ff;
   --color-accent-blue: #3b5bff;
   --color-accent-red: #e5484d;
+  --color-star: #ffc700;
   --font-heading: "Inter Tight", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "Geist Mono", monospace;
@@ -22,6 +23,7 @@
   --color-text-primary: #ffffff;
   --color-text-secondary: #bebec1;
   --color-border: #29292e;
+  --color-star: #ffc700;
 }
 
 :root {
