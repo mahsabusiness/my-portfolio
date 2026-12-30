@@ -1,5 +1,6 @@
 ---
 import SectionHeader from './SectionHeader.astro';
+import MediaCard from './MediaCard.astro';
 
 const problems = [
 	{
@@ -39,39 +40,17 @@ const problems = [
 		<ul class="grid gap-4 lg:grid-cols-3 lg:gap-6">
 			{
 				problems.map((problem) => (
-					<li class="problem-card rounded-[20px] border border-border bg-bg p-3 shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.08)]">
-						<div class="flex aspect-[336/237] w-full items-center justify-center overflow-hidden rounded-2xl border border-border bg-card">
-							<img
-								src={problem.image}
-								alt=""
-								aria-hidden="true"
-								width={problem.width}
-								height={problem.height}
-								loading="lazy"
-								class:list={['h-auto object-contain', problem.widthClass]}
-							/>
-						</div>
-						<div class="px-3 py-6">
-							<h3 class="problem-title text-h4 text-text-primary">{problem.title}</h3>
-							<p class="mt-3 text-body-md text-text-secondary max-lg:font-normal">{problem.description}</p>
-						</div>
-					</li>
+					<MediaCard
+						image={problem.image}
+						title={problem.title}
+						description={problem.description}
+						aspect="336/237"
+						width={problem.width}
+						height={problem.height}
+						imageClass={problem.widthClass}
+					/>
 				))
 			}
 		</ul>
 	</div>
 </section>
-
-<style>
-	@media (width >= 64rem) {
-		.problem-card {
-			container-type: inline-size;
-		}
-
-		.problem-title {
-			font-size: min(30px, 8.3cqw);
-			line-height: 36px;
-			white-space: nowrap;
-		}
-	}
-</style>

@@ -1,0 +1,284 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import SectionHeader from './SectionHeader.astro';
+import MediaCard from './MediaCard.astro';
+
+const steps = [
+	{
+		title: 'Project brief',
+		description: 'A short form covers goals, audience, timeline, and budget. Next steps follow by message or a quick call.',
+		media: 'brief',
+	},
+	{
+		title: 'Structure & design',
+		description: 'The page structure, messaging, and visuals take shape, with feedback along the way.',
+		media: 'design',
+	},
+	{
+		title: 'Build & launch',
+		description: 'The approved design is built, tested on every device, and launched, ready for real visitors.',
+		media: 'launch',
+	},
+];
+
+function publicImage(src: string) {
+	return existsSync(join(process.cwd(), 'public', src.replace(/^\//, ''))) ? src : '';
+}
+
+const briefPanel = publicImage('/images/process-brief-panel.svg');
+const slackBadge = publicImage('/images/process-badge-slack.svg');
+const meetBadge = publicImage('/images/process-badge-meet.svg');
+const designPanel = publicImage('/images/process-design-panel.svg');
+const framerBadge = publicImage('/images/process-badge-framer.svg');
+const figmaBadge = publicImage('/images/process-badge-figma.svg');
+const claudeBadge = publicImage('/images/process-badge-claude.svg');
+const launchMockup = publicImage('/images/process-launch-mockup.svg');
+const rocketBadge = publicImage('/images/process-badge-rocket.svg');
+const chartBadge = publicImage('/images/process-badge-chart.svg');
+---
+
+<section id="process" class="pt-8 pb-16 md:pt-12 md:pb-22 lg:pt-16 lg:pb-32">
+	<div class="page-container">
+		<SectionHeader eyebrow="Process" title={'A simple process, from\nfirst call to launch'} mobileAlign="left" />
+
+		<ul class="grid gap-4 lg:grid-cols-3 lg:gap-6">
+			{
+				steps.map((step) => (
+					<MediaCard title={step.title} description={step.description} aspect="336/202">
+						<div slot="media" class="process-media">
+							{step.media === 'brief' && (
+								<>
+									{briefPanel && (
+										<img
+											src={briefPanel}
+											alt=""
+											aria-hidden="true"
+											width="221"
+											height="137"
+											loading="lazy"
+											class="process-brief-panel"
+											data-anim="panel"
+										/>
+									)}
+									{slackBadge && (
+										<img
+											src={slackBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-slack process-i-0"
+											data-anim="badge"
+										/>
+									)}
+									{meetBadge && (
+										<img
+											src={meetBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-meet process-i-1"
+											data-anim="badge"
+										/>
+									)}
+								</>
+							)}
+
+							{step.media === 'design' && (
+								<>
+									<div class="process-design-panel">
+										{designPanel && (
+											<img
+												src={designPanel}
+												alt=""
+												aria-hidden="true"
+												width="288"
+												height="158"
+												loading="lazy"
+												class="h-full w-full"
+												data-anim="panel"
+											/>
+										)}
+									</div>
+									{framerBadge && (
+										<img
+											src={framerBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-framer process-i-0"
+											data-anim="badge"
+										/>
+									)}
+									{figmaBadge && (
+										<img
+											src={figmaBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-figma process-i-1"
+											data-anim="badge"
+										/>
+									)}
+									{claudeBadge && (
+										<img
+											src={claudeBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-claude process-i-2"
+											data-anim="badge"
+										/>
+									)}
+								</>
+							)}
+
+							{step.media === 'launch' && (
+								<>
+									{launchMockup && (
+										<img
+											src={launchMockup}
+											alt=""
+											aria-hidden="true"
+											width="288"
+											height="183"
+											loading="lazy"
+											class="process-launch-mockup"
+											data-anim="panel"
+										/>
+									)}
+									{rocketBadge && (
+										<img
+											src={rocketBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-rocket process-i-0"
+											data-anim="badge"
+										/>
+									)}
+									{chartBadge && (
+										<img
+											src={chartBadge}
+											alt=""
+											aria-hidden="true"
+											width="56"
+											height="56"
+											loading="lazy"
+											class="process-badge process-badge-chart process-i-1"
+											data-anim="badge"
+										/>
+									)}
+								</>
+							)}
+						</div>
+					</MediaCard>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.process-media {
+		position: absolute;
+		inset: 0;
+		container-type: inline-size;
+		--u: calc(100cqw / 336);
+	}
+
+	.process-brief-panel,
+	.process-design-panel,
+	.process-launch-mockup,
+	.process-badge {
+		position: absolute;
+	}
+
+	.process-brief-panel {
+		top: 50%;
+		left: 50%;
+		width: calc(220 * var(--u));
+		height: calc(136 * var(--u));
+		transform: translate(-50%, -50%);
+	}
+
+	.process-design-panel {
+		right: 0;
+		bottom: 0;
+		width: calc(288 * var(--u));
+		height: calc(158 * var(--u));
+	}
+
+	.process-launch-mockup {
+		bottom: 0;
+		left: 50%;
+		width: calc(288 * var(--u));
+		height: calc(180 * var(--u));
+		transform: translateX(-50%);
+	}
+
+	.process-badge {
+		z-index: 2;
+		width: calc(56 * var(--u));
+		height: calc(56 * var(--u));
+	}
+
+	.process-badge-slack {
+		top: calc(13 * var(--u));
+		right: calc(41 * var(--u));
+	}
+
+	.process-badge-meet {
+		bottom: calc(16 * var(--u));
+		left: calc(22 * var(--u));
+	}
+
+	.process-badge-framer {
+		top: calc(14 * var(--u));
+		left: calc(27 * var(--u));
+	}
+
+	.process-badge-figma {
+		top: calc(5 * var(--u));
+		right: calc(31 * var(--u));
+	}
+
+	.process-badge-claude {
+		bottom: calc(9 * var(--u));
+		left: calc(13 * var(--u));
+	}
+
+	.process-badge-rocket {
+		bottom: calc(30 * var(--u));
+		left: calc(9 * var(--u));
+	}
+
+	.process-badge-chart {
+		top: calc(37 * var(--u));
+		right: calc(4 * var(--u));
+	}
+
+	.process-i-0 {
+		--i: 0;
+	}
+
+	.process-i-1 {
+		--i: 1;
+	}
+
+	.process-i-2 {
+		--i: 2;
+	}
+</style>
