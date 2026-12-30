@@ -6,43 +6,46 @@ const navLinks = [
 	{ href: '#work', label: 'Work' },
 	{ href: '#services', label: 'Services' },
 	{ href: '#process', label: 'Process' },
-	{ href: '#faq', label: 'FAQ' },
 	{ href: '#about', label: 'About' },
+	{ href: '#faq', label: 'FAQ' },
 ];
 ---
 
-<header class="fixed top-0 z-50 w-full bg-bg">
-	<div class="relative z-50 bg-bg">
+<header
+	id="site-header"
+	class="site-header fixed top-0 z-50 h-[var(--header-height)] w-full border-b border-transparent bg-bg text-text-primary"
+>
+	<div class="relative z-50 h-full">
 		<div
-			class="page-container flex h-[var(--header-height)] items-center justify-between py-4 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+			class="page-container flex h-full items-center justify-between py-3.5 lg:py-[15px]"
 		>
-			<a href="/" class="font-heading text-[24px] leading-7 font-medium text-text-primary lg:text-[32px] lg:leading-10">
+			<a href="/" class="font-heading text-[22px] leading-7 font-medium text-text-primary transition-colors duration-200 lg:text-[30px] lg:leading-9">
 				{siteName}
 			</a>
 
-			<nav class="hidden lg:block" aria-label="Primary">
-				<ul class="flex items-center gap-3">
-					{
-						navLinks.map((link) => (
-							<li>
-								<a
-									href={link.href}
-									class="inline-flex rounded-full px-3 py-2 text-nav-link text-text-secondary transition-colors duration-150 hover:bg-card hover:text-text-primary focus-visible:bg-card focus-visible:text-text-primary aria-[current=true]:bg-card aria-[current=true]:text-text-primary"
-								>
-									{link.label}
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</nav>
+			<div class="flex items-center gap-2 lg:gap-8">
+				<nav class="hidden lg:block" aria-label="Primary">
+					<ul class="flex items-center gap-3">
+						{
+							navLinks.map((link) => (
+								<li>
+									<a
+										href={link.href}
+										class="inline-flex rounded-full px-3 py-2 text-nav-link text-text-secondary transition-colors duration-200 hover:bg-card hover:text-text-primary focus-visible:bg-card focus-visible:text-text-primary aria-[current=true]:bg-card aria-[current=true]:text-text-primary"
+									>
+										{link.label}
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</nav>
 
-			<div class="flex items-center gap-2 lg:justify-self-end lg:gap-3">
 				<a
 					href={telegramUrl}
 					target="_blank"
 					rel="noopener noreferrer"
-					class="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card py-[10px] pr-5 pl-4 text-button text-text-primary lg:h-[46px] lg:py-3"
+					class="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card py-2 pr-5 pl-4 text-button text-text-primary transition-colors duration-200 lg:h-[42px] lg:py-[11px]"
 				>
 					<img src="/images/telegram.svg" alt="" width="22" height="22" class="size-5 shrink-0 lg:size-[22px]" />
 					Contact
@@ -51,16 +54,16 @@ const navLinks = [
 				<button
 					id="menu-toggle"
 					type="button"
-					class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-card p-3 text-text-primary lg:hidden"
+					class="inline-flex size-9 items-center justify-center rounded-full border border-border bg-card p-[11px] text-text-primary transition-colors duration-200 lg:hidden"
 					aria-expanded="false"
 					aria-controls="mobile-menu"
 					aria-label="Open menu"
 				>
 					<svg
 						data-icon="open"
-						class="size-4 shrink-0"
-						width="16"
-						height="16"
+						class="size-3.5 shrink-0"
+						width="14"
+						height="14"
 						viewBox="0 0 24 24"
 						fill="none"
 						aria-hidden="true"
@@ -69,9 +72,9 @@ const navLinks = [
 					</svg>
 					<svg
 						data-icon="close"
-						class="hidden size-4 shrink-0"
-						width="16"
-						height="16"
+						class="hidden size-3.5 shrink-0"
+						width="14"
+						height="14"
 						viewBox="0 0 24 24"
 						fill="none"
 						aria-hidden="true"
@@ -85,7 +88,7 @@ const navLinks = [
 
 	<nav
 		id="mobile-menu"
-		class="fixed inset-0 z-40 hidden h-dvh flex-col bg-bg pt-[var(--header-height)] lg:hidden"
+		class="fixed inset-0 z-40 hidden h-dvh flex-col bg-bg pt-[var(--header-height)] text-text-primary transition-colors duration-200 lg:hidden"
 		aria-label="Mobile"
 	>
 		<ul class="page-container flex flex-col">
@@ -94,7 +97,7 @@ const navLinks = [
 					<li class="border-b border-border last:border-b-0">
 						<a
 							href={link.href}
-							class="flex min-h-[54px] items-center justify-between px-3 py-1 text-body-md text-[20px] leading-[28px] text-text-secondary active:bg-card active:text-text-primary aria-[current=true]:bg-card aria-[current=true]:text-text-primary"
+							class="flex min-h-[54px] items-center justify-between px-3 py-1 text-body-md font-medium text-[20px] leading-[28px] text-text-secondary transition-colors duration-200 active:bg-card active:text-text-primary aria-[current=true]:bg-card aria-[current=true]:text-text-primary"
 						>
 							{link.label}
 							<svg
@@ -130,7 +133,24 @@ const navLinks = [
 	</nav>
 </header>
 
+<style>
+	.site-header {
+		transition:
+			background-color 200ms,
+			border-color 200ms,
+			color 200ms;
+	}
+
+	.site-header.is-scrolled {
+		border-color: var(--color-border);
+		background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+	}
+</style>
+
 <script>
+	const header = document.querySelector('#site-header');
 	const toggle = document.querySelector('#menu-toggle');
 	const menu = document.querySelector('#mobile-menu');
 	const openIcon = toggle?.querySelector('[data-icon="open"]');
@@ -138,10 +158,11 @@ const navLinks = [
 	const desktopQuery = window.matchMedia('(min-width: 1024px)');
 	const desktopLinks = document.querySelectorAll('nav[aria-label="Primary"] a');
 	const mobileLinks = document.querySelectorAll('#mobile-menu ul a');
-	const sectionIds = ['work', 'services', 'process', 'faq', 'about'];
+	const sectionIds = ['work', 'services', 'process', 'about', 'faq'];
 	const sections = sectionIds
 		.map((id) => document.getElementById(id))
 		.filter((section) => section instanceof HTMLElement);
+	const solution = document.getElementById('solution');
 
 	function setMenuOpen(open) {
 		if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
@@ -164,6 +185,22 @@ const navLinks = [
 				link.removeAttribute('aria-current');
 			}
 		});
+	}
+
+	function updateHeaderState() {
+		if (!(header instanceof HTMLElement)) return;
+
+		header.classList.toggle('is-scrolled', window.scrollY > 8);
+
+		if (!(solution instanceof HTMLElement)) {
+			header.classList.remove('dark');
+			return;
+		}
+
+		const headerBottom = header.getBoundingClientRect().bottom;
+		const solutionRect = solution.getBoundingClientRect();
+		const overSolution = headerBottom >= solutionRect.top && headerBottom <= solutionRect.bottom;
+		header.classList.toggle('dark', overSolution);
 	}
 
 	toggle?.addEventListener('click', () => {
@@ -193,6 +230,10 @@ const navLinks = [
 	desktopQuery.addEventListener('change', (event) => {
 		if (event.matches) setMenuOpen(false);
 	});
+
+	window.addEventListener('scroll', updateHeaderState, { passive: true });
+	window.addEventListener('resize', updateHeaderState);
+	updateHeaderState();
 
 	const visibleRatios = new Map();
 

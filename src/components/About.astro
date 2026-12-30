@@ -1,0 +1,303 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import SectionHeader from './SectionHeader.astro';
+
+function publicImage(src: string) {
+	return existsSync(join(process.cwd(), 'public', src.replace(/^\//, ''))) ? src : '';
+}
+
+const pattern = publicImage('/images/about-pattern.svg');
+const avatar = publicImage('/images/about-avatar.png');
+
+const features = [
+	{
+		icon: publicImage('/images/about-icon-revisions.svg'),
+		title: 'Unlimited design revisions',
+		description: 'Feedback continues until you approve the design, within the agreed scope.',
+		featured: true,
+	},
+	{
+		icon: publicImage('/images/about-icon-pricing.svg'),
+		title: 'Transparent pricing',
+		description: 'Clear starting prices from the first conversation.',
+		featured: false,
+	},
+	{
+		icon: publicImage('/images/about-icon-async.svg'),
+		title: 'Async communication',
+		description: 'Clear written updates keep projects moving without constant meetings.',
+		featured: false,
+	},
+];
+
+const tools = [
+	{ name: 'framer', src: publicImage('/images/tool-framer.svg') },
+	{ name: 'lottielab', src: publicImage('/images/tool-lottielab.svg') },
+	{ name: 'figma', src: publicImage('/images/tool-figma.svg') },
+	{ name: 'claude', src: publicImage('/images/tool-claude.svg') },
+	{ name: 'cursor', src: publicImage('/images/tool-cursor.svg') },
+	{ name: 'notion', src: publicImage('/images/tool-notion.svg') },
+	{ name: 'relume', src: publicImage('/images/tool-relume.svg') },
+];
+---
+
+<section id="about" class="py-12 md:py-16 lg:py-24">
+	<div class="page-container">
+		<SectionHeader eyebrow="About" title="Why this works" />
+
+		<div class="about-bento flex flex-col gap-4 md:gap-6">
+			<div class="about-features">
+				{
+					features.map((feature) => (
+						<article
+							class:list={[
+								'about-card relative overflow-hidden rounded-[20px] p-6 text-left shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.08)] lg:min-h-[194px]',
+								feature.featured
+									? 'border border-button-stroke bg-accent-blue'
+									: 'border border-border bg-card',
+							]}
+							data-anim="card"
+						>
+							{pattern && (
+								<span
+									class:list={['about-pattern', feature.featured ? 'about-pattern-featured' : 'about-pattern-light']}
+									data-anim="pattern"
+									aria-hidden="true"
+								/>
+							)}
+							<div class="relative z-10 flex flex-col">
+								{feature.icon ? (
+									<img
+										src={feature.icon}
+										alt=""
+										aria-hidden="true"
+										width="32"
+										height="32"
+										class="size-8"
+										data-anim="icon"
+									/>
+								) : (
+									<span class="size-8" data-anim="icon" aria-hidden="true" />
+								)}
+								<h3 class:list={['mt-5 text-h5', feature.featured ? 'text-white' : 'text-text-primary']}>
+									{feature.title}
+								</h3>
+								<p
+									class:list={[
+										'mt-3 text-body-md',
+										feature.featured ? 'text-white/90' : 'text-text-secondary',
+									]}
+								>
+									{feature.description}
+								</p>
+							</div>
+						</article>
+					))
+				}
+			</div>
+
+			<div class="about-bottom">
+				<article
+					class="about-card relative flex flex-col overflow-hidden rounded-[20px] border border-border bg-card p-6 text-left shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-12px_rgba(0,0,0,0.08)] lg:h-[240px] lg:justify-between"
+					data-anim="card"
+				>
+					{pattern && <span class="about-pattern about-pattern-light" data-anim="pattern" aria-hidden="true" />}
+					<div class="relative z-10">
+						<div class="flex items-center gap-3">
+							{avatar ? (
+								<img
+									src={avatar}
+									alt="Mahsa Shokrzadeh"
+									width="64"
+									height="64"
+									class="size-16 shrink-0 rounded-full object-cover"
+								/>
+							) : (
+								<span class="size-16 shrink-0 rounded-full bg-card-strong" aria-hidden="true" />
+							)}
+							<div class="min-w-0">
+								<p class="text-body-lg text-text-primary">Mahsa Shokrzadeh</p>
+								<p class="text-body-sm text-text-secondary">Product Partner</p>
+							</div>
+						</div>
+						<p class="mt-5 text-body-md text-text-secondary">
+							Passionate about thoughtful design, clean interfaces, and meaningful user experiences.
+						</p>
+					</div>
+					<p class="about-profile-meta relative z-10 mt-5 text-body-sm-regular text-text-secondary lg:mt-0 lg:text-body-md">
+						<span class="about-profile-meta-inner">
+							<span>Your Product Partner</span>
+							<span class="about-profile-dot size-1.5 shrink-0 rounded-full bg-border" aria-hidden="true"></span>
+							<span>SaaS, AI & Tech Startups</span>
+						</span>
+					</p>
+				</article>
+
+				<article
+					class="about-card about-toolkit dark relative flex flex-col overflow-hidden rounded-[20px] border border-border bg-card p-6 text-left shadow-none lg:h-[240px] lg:pb-10"
+					data-anim="card"
+				>
+					<div class="relative z-10">
+						<h3 class="text-h5 text-text-primary">Modern Design Toolkit</h3>
+						<p class="mt-3 text-body-md text-text-secondary">
+							Latest tools and technologies for smarter design workflows.
+						</p>
+					</div>
+					<div class="about-marquee relative z-10 mt-8 -mx-6 overflow-hidden lg:mt-auto" data-anim="marquee-viewport">
+						<div class="about-marquee-track flex w-max items-center" data-anim="marquee">
+							{
+								tools.map((tool) =>
+									tool.src ? (
+										<img
+											src={tool.src}
+											alt=""
+											aria-hidden="true"
+											width="64"
+											height="64"
+											class="about-tool shrink-0"
+											data-anim="tool"
+										/>
+									) : (
+										<span class="about-tool shrink-0" data-anim="tool" aria-hidden="true" />
+									),
+								)
+							}
+						</div>
+					</div>
+				</article>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about-bento {
+		container: about / inline-size;
+	}
+
+	.about-features,
+	.about-bottom {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+
+	@media (width >= 48rem) {
+		.about-features,
+		.about-bottom {
+			gap: 24px;
+		}
+	}
+
+	@media (width >= 48rem) {
+		@container about (width >= 664px) {
+			.about-bottom {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+
+		@container about (width >= 888px) {
+			.about-features {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+	}
+
+	.about-pattern {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 0;
+		width: 104px;
+		height: 104px;
+		pointer-events: none;
+		mask-image: url('/images/about-pattern.svg');
+		mask-repeat: no-repeat;
+		mask-position: top right;
+		mask-size: contain;
+		-webkit-mask-image: url('/images/about-pattern.svg');
+		-webkit-mask-repeat: no-repeat;
+		-webkit-mask-position: top right;
+		-webkit-mask-size: contain;
+	}
+
+	.about-pattern-featured {
+		background-color: rgb(255 255 255 / 0.2);
+	}
+
+	.about-pattern-light {
+		background-color: var(--color-card-strong);
+	}
+
+	.about-tool {
+		width: 56px;
+		height: 56px;
+	}
+
+	.about-marquee-track {
+		gap: 8px;
+		padding-left: 24px;
+	}
+
+	.about-marquee {
+		mask-image: linear-gradient(to right, transparent 0, black 64px, black calc(100% - 64px), transparent 100%);
+		-webkit-mask-image: linear-gradient(to right, transparent 0, black 64px, black calc(100% - 64px), transparent 100%);
+	}
+
+	@media (width >= 48rem) {
+		.about-tool {
+			width: 64px;
+			height: 64px;
+		}
+	}
+
+	.about-profile-meta {
+		container-type: inline-size;
+	}
+
+	.about-profile-meta-inner {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: 12px;
+	}
+
+	@container (width < 332.73px) {
+		.about-profile-meta-inner {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 4px;
+		}
+
+		.about-profile-dot {
+			display: none;
+		}
+	}
+
+	@media (width >= 64rem) {
+		@container (width < 379.34px) {
+			.about-profile-meta-inner {
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 4px;
+			}
+
+			.about-profile-dot {
+				display: none;
+			}
+		}
+
+		@container (width >= 379.34px) {
+			.about-profile-meta-inner {
+				flex-direction: row;
+				align-items: center;
+				gap: 12px;
+			}
+
+			.about-profile-dot {
+				display: block;
+			}
+		}
+	}
+</style>

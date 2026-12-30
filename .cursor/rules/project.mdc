@@ -12,6 +12,7 @@ alwaysApply: true
 - Use Tailwind classes for styling. No inline styles.
 - Every section's content must use the page-container class for horizontal padding. Never write custom left/right padding for a section. Full-width backgrounds or sliders go outside it.
 - Never hard-code font sizes. Use the text-* utilities from global.css, which are already responsive.
+- text-body-md is regular (400) below lg and medium (500) from lg up.
 - Every section header (eyebrow + h2) must use SectionHeader.astro.
 - Cards with media on top and text below use: card padding 12px, text block horizontal padding 12px, 24px gap between media and title, 24px bottom padding.
 - Gap between a section title and its content is set only in SectionHeader.astro: desktop 72px, tablet 56px, mobile 40px. Do not set it in individual sections.
