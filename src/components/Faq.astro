@@ -62,7 +62,7 @@ const faqSchema = {
 	<div class="page-container">
 		<SectionHeader eyebrow="FAQ" title="Questions, answered" />
 
-		<div class="mx-auto w-full max-w-[1128px]">
+		<div class="mx-auto w-full max-w-[900px]">
 			<div class="flex flex-col gap-4 md:gap-6" data-faq>
 				{
 					faqs.map((faq, index) => {
@@ -124,7 +124,11 @@ const faqSchema = {
 		box-sizing: border-box;
 		border: 1px solid var(--color-border);
 		border-radius: 20px;
-		background-color: var(--color-card);
+		background-color: #f4f4f0;
+	}
+
+	#faq :global(.bg-card) {
+		background-color: #f4f4f0;
 	}
 
 	.faq-trigger {
