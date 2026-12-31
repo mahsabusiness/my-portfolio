@@ -1,0 +1,230 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import ContactButton from './ContactButton.astro';
+
+const faqs = [
+	{
+		question: 'Who is this for?',
+		answer:
+			'AI, SaaS, and tech startups that need a website to explain a complex product clearly, from early launches to growing teams.',
+	},
+	{
+		question: 'How much does a website cost?',
+		answer:
+			'Projects start from $900 for design and development of a landing page and $2,000 for a multi-page website. Pricing is a fixed quote after the project brief, not an hourly estimate.',
+	},
+	{
+		question: 'How long does a project take?',
+		answer:
+			'A landing page typically takes about 2 weeks from brief to launch, and a multi-page website 3 to 5 weeks, depending on scope and how quickly feedback comes in.',
+	},
+	{
+		question: 'What is needed to get started?',
+		answer:
+			'A short brief about the product, audience, and goals, plus any existing brand assets. Everything else is covered by message or a quick call.',
+	},
+	{
+		question: 'How do revisions work?',
+		answer:
+			'Design revisions continue until the design is approved, within the agreed scope. New pages or a change of direction are quoted separately.',
+	},
+	{
+		question: 'Are the websites SEO-ready and fast?',
+		answer:
+			'Every website is built with a clean structure, optimized images, and mobile-first layouts, so pages load quickly and are easy for search engines to read.',
+	},
+	{
+		question: 'How is AI used?',
+		answer: 'AI supports research and routine technical work. Every design and messaging decision is made by a person.',
+	},
+];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((item) => ({
+		'@type': 'Question',
+		name: item.question,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: item.answer,
+		},
+	})),
+};
+---
+
+<section id="faq" class="pt-12 pb-16 md:pt-16 md:pb-22 lg:pt-24 lg:pb-32">
+	<div class="page-container">
+		<SectionHeader eyebrow="FAQ" title="Questions, answered" />
+
+		<div class="mx-auto w-full max-w-[1000px]">
+			<div class="flex flex-col gap-4 md:gap-6" data-faq>
+				{
+					faqs.map((faq, index) => {
+						const buttonId = `faq-button-${index + 1}`;
+						const panelId = `faq-panel-${index + 1}`;
+						return (
+							<div class="faq-item max-lg:cursor-pointer" data-faq-item>
+								<h3>
+									<button
+										type="button"
+										id={buttonId}
+										class="faq-trigger flex w-full cursor-pointer items-center justify-between gap-4 text-left"
+										aria-expanded="false"
+										aria-controls={panelId}
+										data-faq-trigger
+									>
+										<span class="min-w-0 text-h5 text-text-primary">{faq.question}</span>
+										<span class="faq-chevron flex size-6 shrink-0 items-center justify-center" aria-hidden="true">
+											<svg
+												class="w-[15px]"
+												viewBox="0 0 15 9"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="1.5"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											>
+												<path d="M1.25 1.5 7.5 7.5 13.75 1.5" />
+											</svg>
+										</span>
+									</button>
+								</h3>
+
+								<div class="faq-panel" id={panelId} role="region" aria-labelledby={buttonId}>
+									<div class="faq-panel-inner">
+										<p class="faq-answer text-body-lg text-text-secondary">{faq.answer}</p>
+									</div>
+								</div>
+							</div>
+						);
+					})
+				}
+			</div>
+
+			<div
+				class="mt-10 flex flex-col items-start gap-4 px-5 md:flex-row md:items-center md:justify-between md:px-8 lg:px-12"
+			>
+				<p class="text-h5 text-text-primary">Didn't find your answer? Send a message.</p>
+				<ContactButton size="faq" />
+			</div>
+		</div>
+	</div>
+
+	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
+
+<style>
+	.faq-item {
+		box-sizing: border-box;
+		border: 1px solid var(--color-border);
+		border-radius: 20px;
+		background-color: var(--color-card);
+	}
+
+	.faq-trigger {
+		box-sizing: border-box;
+		min-height: 74px;
+		padding: 16px 20px;
+	}
+
+	.faq-chevron {
+		color: var(--color-accent-blue);
+		transition: transform 300ms ease;
+	}
+
+	.faq-item.is-open .faq-chevron {
+		transform: rotate(180deg);
+	}
+
+	.faq-panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		transition: grid-template-rows 300ms ease;
+	}
+
+	.faq-item.is-open .faq-panel {
+		grid-template-rows: 1fr;
+	}
+
+	.faq-panel-inner {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.faq-answer {
+		padding: 0 20px 20px;
+	}
+
+	@media (width >= 48rem) {
+		.faq-item {
+			border-radius: 24px;
+		}
+
+		.faq-trigger {
+			padding: 16px 32px;
+		}
+
+		.faq-answer {
+			padding: 0 32px 24px;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.faq-item {
+			border-radius: 32px;
+		}
+
+		.faq-item:not(.is-open) {
+			height: 94px;
+		}
+
+		.faq-trigger {
+			height: 92px;
+			min-height: 0;
+			padding: 0 48px;
+		}
+
+		.faq-answer {
+			padding: 0 48px 32px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faq-chevron,
+		.faq-panel {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const items = [...document.querySelectorAll('[data-faq-item]')];
+
+	function setOpen(item: Element, open: boolean) {
+		item.classList.toggle('is-open', open);
+		item.querySelector('[data-faq-trigger]')?.setAttribute('aria-expanded', String(open));
+		item.querySelector('.faq-panel')?.toggleAttribute('inert', !open);
+	}
+
+	items.forEach((item) => setOpen(item, false));
+
+	const desktopQuery = window.matchMedia('(width >= 64rem)');
+
+	function toggle(item: Element) {
+		const willOpen = !item.classList.contains('is-open');
+		items.forEach((other) => setOpen(other, false));
+		if (willOpen) setOpen(item, true);
+	}
+
+	items.forEach((item) => {
+		item.addEventListener('click', (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			if (target.closest('a')) return;
+			if (window.getSelection()?.toString()) return;
+			if (desktopQuery.matches && !target.closest('[data-faq-trigger]')) return;
+			toggle(item);
+		});
+	});
+</script>

@@ -1,0 +1,22 @@
+---
+import { telegramUrl } from '../config/site';
+
+interface Props {
+	size?: 'header' | 'faq';
+}
+
+const { size = 'header' } = Astro.props;
+---
+
+<a
+	href={telegramUrl}
+	target="_blank"
+	rel="noopener noreferrer"
+	class:list={[
+		'inline-flex h-[38px] items-center gap-2 rounded-full border border-border bg-card py-[8.44px] pr-5 pl-4 text-button text-text-primary transition-colors duration-200',
+		size === 'faq' ? 'lg:h-12' : 'lg:h-[42px] lg:py-[11px]',
+	]}
+>
+	<img src="/images/telegram.svg" alt="" width="22" height="22" class="size-5 shrink-0 lg:size-[22px]" />
+	Contact
+</a>

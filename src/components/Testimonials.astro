@@ -78,7 +78,7 @@ const starPath =
 				<article class="testimonial-card testimonial-card-middle relative rounded-[24px] border border-border bg-card shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)]" data-anim="card" aria-hidden="true" inert></article>
 
 				<article
-					class="testimonial-card testimonial-card-front relative flex h-[320px] flex-col rounded-[24px] border border-border bg-card p-6 pt-[78px] text-left shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] lg:p-8 lg:pt-[78px]"
+					class="testimonial-card testimonial-card-front relative flex flex-col rounded-[24px] border border-border bg-card p-6 pt-[78px] pb-6 text-left shadow-[0_8px_16px_-4px_rgba(0,0,0,0.08)] md:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.08)] lg:min-h-[320px] lg:p-8 lg:pt-[78px] lg:pb-8"
 					data-anim="card"
 				>
 					<div class="flex items-center gap-1" data-anim="stars" role="img" aria-label="5 out of 5 stars">
@@ -111,13 +111,13 @@ const starPath =
 							testimonials.map((item, index) => (
 								<div
 									class:list={[
-										'col-start-1 row-start-1 flex items-center justify-between',
+										'col-start-1 row-start-1 flex min-w-0 items-center justify-between gap-3',
 										index === 0 ? undefined : 'invisible',
 									]}
 									data-author={index}
 									aria-hidden={index === 0 ? undefined : 'true'}
 								>
-									<div class="flex items-center gap-3">
+									<div class="flex min-w-0 items-center gap-3">
 										{item.avatar ? (
 											<img
 												src={item.avatar}
@@ -131,13 +131,13 @@ const starPath =
 												{initials(item.name)}
 											</span>
 										)}
-										<div>
+										<div class="min-w-0">
 											<p class="text-body-md text-text-primary">{item.name}</p>
 											<p class="text-body-sm text-text-secondary">{item.role}</p>
 										</div>
 									</div>
 									<svg
-										class="size-6 shrink-0 text-text-primary"
+										class="size-6 flex-none text-text-primary"
 										width="24"
 										height="24"
 										viewBox="0 0 24 24"
@@ -182,9 +182,15 @@ const starPath =
 		grid-area: stack;
 		width: 100%;
 		max-width: 476px;
-		height: 320px;
+		height: auto;
 		transform-origin: center center;
 		transition: none;
+	}
+
+	@media (width >= 64rem) {
+		.testimonial-card {
+			min-height: 320px;
+		}
 	}
 
 	.testimonial-card-front {
