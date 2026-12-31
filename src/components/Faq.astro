@@ -11,7 +11,7 @@ const faqs = [
 	{
 		question: 'How much does a website cost?',
 		answer:
-			'Projects start from $900 for design and development of a landing page and $2,000 for a multi-page website. Pricing is a fixed quote after the project brief, not an hourly estimate.',
+			'A landing page starts at $1,500. A multi-page website starts at $3,500. The final price depends on the number of pages and the scope, and I confirm it before we start.',
 	},
 	{
 		question: 'How long does a project take?',
@@ -32,6 +32,11 @@ const faqs = [
 		question: 'Are the websites SEO-ready and fast?',
 		answer:
 			'Every website is built with a clean structure, optimized images, and mobile-first layouts, so pages load quickly and are easy for search engines to read.',
+	},
+	{
+		question: 'What are the websites built with?',
+		answer:
+			'Websites are designed in Figma and built with Framer or with Astro and Tailwind CSS, depending on what the project needs.',
 	},
 	{
 		question: 'How is AI used?',
@@ -57,7 +62,7 @@ const faqSchema = {
 	<div class="page-container">
 		<SectionHeader eyebrow="FAQ" title="Questions, answered" />
 
-		<div class="mx-auto w-full max-w-[1000px]">
+		<div class="mx-auto w-full max-w-[1128px]">
 			<div class="flex flex-col gap-4 md:gap-6" data-faq>
 				{
 					faqs.map((faq, index) => {
@@ -103,7 +108,7 @@ const faqSchema = {
 			</div>
 
 			<div
-				class="mt-10 flex flex-col items-start gap-4 px-5 md:flex-row md:items-center md:justify-between md:px-8 lg:px-12"
+				class="mt-10 flex flex-col items-start gap-4 pl-5 md:flex-row md:items-center md:justify-between md:pl-8 lg:pl-12"
 			>
 				<p class="text-h5 text-text-primary">Didn't find your answer? Send a message.</p>
 				<ContactButton size="faq" />
