@@ -157,6 +157,7 @@ const navLinks = [
 		.filter((section) => section instanceof HTMLElement);
 	const solution = document.getElementById('solution');
 	const cta = document.getElementById('cta');
+	const footer = document.getElementById('footer');
 
 	function setMenuOpen(open) {
 		if (!(toggle instanceof HTMLButtonElement) || !(menu instanceof HTMLElement)) return;
@@ -187,7 +188,7 @@ const navLinks = [
 		header.classList.toggle('is-scrolled', window.scrollY > 8);
 
 		const headerBottom = header.getBoundingClientRect().bottom;
-		const overDarkSection = [solution, cta].some((section) => {
+		const overDarkSection = [solution, cta, footer].some((section) => {
 			if (!(section instanceof HTMLElement)) return false;
 			const rect = section.getBoundingClientRect();
 			return headerBottom >= rect.top && headerBottom <= rect.bottom;

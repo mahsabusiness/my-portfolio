@@ -1,0 +1,85 @@
+---
+import { siteName, startProjectUrl, telegramUrl, xUrl, linkedinUrl } from '../config/site';
+
+const navLinks = [
+	{ href: '#work', label: 'Work' },
+	{ href: '#services', label: 'Services' },
+	{ href: '#process', label: 'Process' },
+	{ href: '#about', label: 'About' },
+	{ href: '#faq', label: 'FAQ' },
+];
+---
+
+<footer id="footer" class="dark bg-bg pb-8 text-text-primary md:pb-10">
+	<div class="page-container">
+		<div class="flex flex-col md:flex-row md:items-start md:justify-between">
+			<div>
+				<p class="font-heading text-[22px] leading-7 font-medium text-text-primary lg:text-[30px] lg:leading-9">
+					{siteName}
+				</p>
+				<p class="mt-4 text-body-lg text-text-primary">Let's build something that stands out.</p>
+				<div class="mt-9 flex flex-wrap gap-3">
+					<a
+						href={startProjectUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex h-[46px] items-center justify-center rounded-full border border-button-stroke bg-accent-blue px-6 text-button text-white md:h-[50px]"
+					>
+						Start a project
+					</a>
+					<a
+						href={telegramUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex h-[46px] items-center gap-2 rounded-full border border-border bg-card pr-5 pl-4 text-button text-text-primary md:h-[50px]"
+					>
+						<img src="/images/telegram.svg" alt="" width="22" height="22" class="size-5 shrink-0 lg:size-[22px]" />
+						Contact
+					</a>
+				</div>
+			</div>
+
+			<nav class="mt-10 md:mt-0" aria-label="Footer">
+				<p class="text-body-md font-medium text-text-primary">Navigation</p>
+				<ul class="mt-4 flex flex-col gap-2">
+					{
+						navLinks.map((link) => (
+							<li>
+								<a
+									href={link.href}
+									class="text-body-md font-normal text-text-secondary transition-colors duration-200 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue"
+								>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+
+		<div class="mt-10 border-t border-border md:mt-14"></div>
+
+		<div class="flex flex-col gap-4 pt-8 md:flex-row md:items-center md:justify-between md:gap-0">
+			<p class="text-body-md text-text-secondary">© 2027 {siteName}. All rights reserved.</p>
+			<div class="flex gap-5">
+				<a
+					href={xUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-body-md text-text-secondary transition-colors duration-200 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue"
+				>
+					X / Twitter
+				</a>
+				<a
+					href={linkedinUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="text-body-md text-text-secondary transition-colors duration-200 hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue"
+				>
+					LinkedIn
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
