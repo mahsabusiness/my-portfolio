@@ -16,3 +16,4 @@ alwaysApply: true
 - Every section header (eyebrow + h2) must use SectionHeader.astro.
 - Cards with media on top and text below use: card padding 12px, text block horizontal padding 12px, 24px gap between media and title, 24px bottom padding.
 - Gap between a section title and its content is set only in SectionHeader.astro: desktop 72px, tablet 56px, mobile 40px. Do not set it in individual sections.
+- Buttons keep the same size at all breakpoints.

@@ -71,7 +71,20 @@ import SectionHeader from './SectionHeader.astro';
 										))}
 									</ul>
 								</div>
-								<p class="mt-4 text-body-md text-text-primary">{study.description}</p>
+								<p
+									class="case-description mt-4 line-clamp-3 text-body-md text-text-primary data-expanded:line-clamp-none min-[870px]:line-clamp-none"
+									data-case-description
+								>
+									{study.description}
+								</p>
+								<button
+									type="button"
+									class="case-more mt-2 hidden text-left text-body-md font-medium text-text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue min-[870px]:!hidden"
+									aria-expanded="false"
+									data-case-more
+								>
+									Read more
+								</button>
 							</div>
 
 							<a href={study.href} class="inline-flex items-center gap-1.5 self-start text-body-md font-medium text-accent-blue">
@@ -102,3 +115,65 @@ import SectionHeader from './SectionHeader.astro';
 		</div>
 	</div>
 </section>
+
+<script>
+	const work = document.getElementById('work');
+	const descriptions = [...(work?.querySelectorAll('[data-case-description]') ?? [])];
+	const stackedQuery = window.matchMedia('(width < 870px)');
+
+	function overflows(description: HTMLElement) {
+		const expanded = description.hasAttribute('data-expanded');
+		if (expanded) description.removeAttribute('data-expanded');
+		const over = description.scrollHeight > description.clientHeight + 1;
+		if (expanded) description.setAttribute('data-expanded', '');
+		return over;
+	}
+
+	function syncCaseDescriptions() {
+		const stacked = stackedQuery.matches;
+
+		descriptions.forEach((description) => {
+			if (!(description instanceof HTMLElement)) return;
+			const button = description.nextElementSibling;
+			if (!(button instanceof HTMLButtonElement)) return;
+
+			if (!stacked) {
+				description.removeAttribute('data-expanded');
+				button.classList.add('hidden');
+				button.setAttribute('aria-expanded', 'false');
+				button.textContent = 'Read more';
+				return;
+			}
+
+			const expanded = button.getAttribute('aria-expanded') === 'true';
+			const over = overflows(description);
+
+			if (!over) {
+				description.removeAttribute('data-expanded');
+				button.classList.add('hidden');
+				button.setAttribute('aria-expanded', 'false');
+				button.textContent = 'Read more';
+				return;
+			}
+
+			button.classList.remove('hidden');
+			if (expanded) description.setAttribute('data-expanded', '');
+		});
+	}
+
+	descriptions.forEach((description) => {
+		const button = description.nextElementSibling;
+		if (!(button instanceof HTMLButtonElement) || !(description instanceof HTMLElement)) return;
+
+		button.addEventListener('click', () => {
+			const open = button.getAttribute('aria-expanded') !== 'true';
+			button.setAttribute('aria-expanded', String(open));
+			button.textContent = open ? 'Show less' : 'Read more';
+			description.toggleAttribute('data-expanded', open);
+		});
+	});
+
+	window.addEventListener('resize', syncCaseDescriptions);
+	syncCaseDescriptions();
+	document.fonts?.ready.then(syncCaseDescriptions);
+</script>
