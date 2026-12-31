@@ -1,0 +1,163 @@
+---
+import { startProjectUrl } from '../config/site';
+---
+
+<section id="cta" class="dark bg-bg py-12 text-text-primary md:py-16 lg:py-24">
+	<div class="page-container">
+		<div
+			class="relative mx-auto flex min-h-[420px] w-full max-w-[1128px] items-center justify-center overflow-hidden rounded-[20px] border border-border bg-card px-4 py-24 text-center text-text-primary md:py-0 lg:min-h-[450px]"
+		>
+			<div class="cta-image cta-image-top-left" data-anim="cta-image">
+				<img src="/images/cta-top-left.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+			</div>
+			<div class="cta-image cta-image-top-right" data-anim="cta-image">
+				<img src="/images/cta-top-right.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+			</div>
+			<div class="cta-image cta-image-bottom-left" data-anim="cta-image">
+				<img src="/images/cta-bottom-left.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+			</div>
+			<div class="cta-image cta-image-bottom-right" data-anim="cta-image">
+				<img src="/images/cta-bottom-right.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+			</div>
+			<div class="cta-image cta-image-left" data-anim="cta-image">
+				<img src="/images/cta-left.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+			</div>
+			<div class="cta-image cta-image-right" data-anim="cta-image">
+				<img src="/images/cta-right.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+			</div>
+
+			<div class="relative z-10 flex flex-col items-center">
+				<p class="text-base leading-6 font-medium text-text-secondary">Open for new projects</p>
+				<h2 class="mt-4 text-text-primary">
+					<span class="block text-h3 md:whitespace-nowrap">Ready to launch?</span>
+					<span class="mt-2 block text-h4 md:whitespace-nowrap">Your next customer is one page away</span>
+				</h2>
+				<a
+					href={startProjectUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="mt-10 inline-flex h-[46px] items-center justify-center rounded-full border-[5px] border-[#DBDBD6] bg-[#F9F9F6] px-5 text-button text-[#0B0B0C] md:h-[50px]"
+				>
+					Start a project
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta-image {
+		position: absolute;
+		z-index: 0;
+		width: var(--cta-w);
+		pointer-events: none;
+	}
+
+	.cta-image img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.cta-image-top-left {
+		--cta-w: 120px;
+		--cta-rotate: -10deg;
+		--cta-x: 28.8%;
+		--cta-edge: 40px;
+		bottom: calc(100% - var(--cta-edge));
+		left: var(--cta-x);
+		transform: translateX(-50%) rotate(var(--cta-rotate));
+	}
+
+	.cta-image-top-right {
+		--cta-w: 120px;
+		--cta-rotate: 10deg;
+		--cta-x: 71.7%;
+		--cta-edge: 40px;
+		bottom: calc(100% - var(--cta-edge));
+		left: var(--cta-x);
+		transform: translateX(-50%) rotate(var(--cta-rotate));
+	}
+
+	.cta-image-bottom-left {
+		--cta-w: 120px;
+		--cta-rotate: 10deg;
+		--cta-x: 28.8%;
+		--cta-edge: 36px;
+		top: calc(100% - var(--cta-edge));
+		left: var(--cta-x);
+		transform: translateX(-50%) rotate(var(--cta-rotate));
+	}
+
+	.cta-image-bottom-right {
+		--cta-w: 120px;
+		--cta-rotate: -10deg;
+		--cta-x: 71.7%;
+		--cta-edge: 36px;
+		top: calc(100% - var(--cta-edge));
+		left: var(--cta-x);
+		transform: translateX(-50%) rotate(var(--cta-rotate));
+	}
+
+	#cta {
+		--cta-side-size: 300px;
+	}
+
+	.cta-image-left,
+	.cta-image-right {
+		display: none;
+		width: var(--cta-side-size);
+		aspect-ratio: 677 / 485;
+	}
+
+	.cta-image-left img,
+	.cta-image-right img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.cta-image-left {
+		--cta-rotate: 21deg;
+		--cta-inset: 50px;
+		top: 50%;
+		left: var(--cta-inset);
+		transform: translate(-100%, -50%) rotate(var(--cta-rotate));
+	}
+
+	.cta-image-right {
+		--cta-rotate: -21deg;
+		--cta-inset: 70px;
+		top: 50%;
+		left: calc(100% - var(--cta-inset));
+		transform: translateY(-50%) rotate(var(--cta-rotate));
+	}
+
+	@media (width >= 48rem) {
+		.cta-image-top-left,
+		.cta-image-top-right {
+			--cta-w: 160px;
+			--cta-edge: 54px;
+		}
+
+		.cta-image-bottom-left,
+		.cta-image-bottom-right {
+			--cta-w: 160px;
+			--cta-edge: 50px;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.cta-image-top-left,
+		.cta-image-top-right,
+		.cta-image-bottom-left,
+		.cta-image-bottom-right {
+			--cta-w: 220px;
+		}
+
+		.cta-image-left,
+		.cta-image-right {
+			display: block;
+		}
+	}
+</style>
