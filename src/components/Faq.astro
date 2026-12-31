@@ -62,7 +62,7 @@ const faqSchema = {
 	<div class="page-container">
 		<SectionHeader eyebrow="FAQ" title="Questions, answered" />
 
-		<div class="mx-auto w-full max-w-[900px]">
+		<div class="faq-list mx-auto w-full max-w-[900px]">
 			<div class="flex flex-col gap-4 md:gap-6" data-faq>
 				{
 					faqs.map((faq, index) => {
@@ -107,9 +107,7 @@ const faqSchema = {
 				}
 			</div>
 
-			<div
-				class="mt-10 flex flex-col items-start gap-4 pl-5 md:flex-row md:items-center md:justify-between md:pl-8 lg:pl-12"
-			>
+			<div class="faq-contact mt-4 md:mt-6">
 				<p class="text-h5 text-text-primary">Didn't find your answer? Send a message.</p>
 				<ContactButton size="faq" />
 			</div>
@@ -125,6 +123,31 @@ const faqSchema = {
 		border: 1px solid var(--color-border);
 		border-radius: 20px;
 		background-color: #f9f9f6;
+	}
+
+	.faq-list {
+		container-type: inline-size;
+	}
+
+	.faq-contact {
+		box-sizing: border-box;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		min-height: 76px;
+		padding: 16px 20px;
+		border: 1px solid var(--color-border);
+		border-radius: 20px;
+		background-color: var(--color-bg);
+	}
+
+	@container (width < 550px) {
+		.faq-contact {
+			padding-top: 20px;
+			padding-bottom: 20px;
+		}
 	}
 
 	#faq :global(.bg-card) {
@@ -170,6 +193,11 @@ const faqSchema = {
 			border-radius: 24px;
 		}
 
+		.faq-contact {
+			padding: 16px 32px;
+			border-radius: 24px;
+		}
+
 		.faq-trigger {
 			padding: 16px 32px;
 		}
@@ -186,6 +214,12 @@ const faqSchema = {
 
 		.faq-item:not(.is-open) {
 			height: 94px;
+		}
+
+		.faq-contact {
+			min-height: 94px;
+			padding: 0 48px;
+			border-radius: 32px;
 		}
 
 		.faq-trigger {
