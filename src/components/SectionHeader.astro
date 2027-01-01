@@ -2,21 +2,14 @@
 interface Props {
 	eyebrow: string;
 	title: string;
-	mobileAlign?: 'center' | 'left';
 }
 
-const { eyebrow, title, mobileAlign = 'center' } = Astro.props;
+const { eyebrow, title } = Astro.props;
 const titleLines = title.split('\n');
 const hasLineBreak = titleLines.length > 1;
-const alignLeftOnMobile = mobileAlign === 'left';
 ---
 
-<header
-	class:list={[
-		'mb-10 md:mb-14 lg:mb-18',
-		alignLeftOnMobile ? 'flex flex-col items-start text-left md:items-center md:text-center' : 'text-center',
-	]}
->
+<header class="mb-10 text-center md:mb-14 lg:mb-18">
 	<p class="text-body-sm text-accent-blue uppercase">{eyebrow}</p>
 	<h2 class:list={['mt-2 text-h2 text-text-primary md:mt-3 lg:mt-4', hasLineBreak && 'text-balance']}>
 		{titleLines.map((line, index) => (index === 0 ? line : <Fragment>{' '}<br />{line}</Fragment>))}
