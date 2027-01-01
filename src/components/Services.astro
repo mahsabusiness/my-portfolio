@@ -61,7 +61,7 @@ const services: Service[] = [
 	<div class="page-container">
 		<SectionHeader eyebrow="What you get" title={'Design and development\nservices, in one place'} mobileAlign="left" />
 
-		<div class="mx-auto w-full max-w-[900px]" data-services>
+		<div class="mx-auto w-full max-w-[1128px]" data-services>
 			{
 				services.map((service, index) => {
 					const buttonId = `service-button-${index + 1}`;
@@ -78,8 +78,8 @@ const services: Service[] = [
 									data-service-trigger
 								>
 									<span class="flex min-w-0 items-baseline gap-3 md:gap-6">
-										<span class="shrink-0 text-h4 text-text-primary md:text-h3 lg:text-h4">{service.number}</span>
-										<span class="service-title min-w-0 text-h4 text-text-primary md:text-h3 lg:text-h4">{service.title}</span>
+										<span class="shrink-0 text-h4 text-text-primary md:text-h3">{service.number}</span>
+										<span class="service-title min-w-0 text-h4 text-text-primary md:text-h3">{service.title}</span>
 									</span>
 									<span class="service-chevron flex size-10 shrink-0 items-center justify-center lg:size-14" aria-hidden="true">
 										<svg
@@ -148,7 +148,7 @@ const services: Service[] = [
 		box-sizing: border-box;
 		border: 1px solid transparent;
 		border-bottom-color: var(--color-border);
-		padding: 16px 20px;
+		padding: 20px;
 		transition:
 			padding 300ms ease,
 			border-color 300ms ease,
@@ -185,7 +185,7 @@ const services: Service[] = [
 	.service-item.is-open {
 		border-color: var(--color-border);
 		border-radius: 20px;
-		padding: 16px 20px 12px;
+		padding: 20px 20px 16px;
 		background-color: var(--color-bg);
 		box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.08);
 	}
@@ -225,12 +225,12 @@ const services: Service[] = [
 		}
 
 		.service-item {
-			padding: 28px 32px;
+			padding: 32px;
 		}
 
 		.service-item.is-open {
 			border-radius: 24px;
-			padding: 28px 32px;
+			padding: 32px;
 			box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.08);
 		}
 	}
@@ -242,7 +242,7 @@ const services: Service[] = [
 		}
 
 		.service-item {
-			padding: 36px 40px;
+			padding: 40px;
 		}
 
 		.service-trigger {
@@ -251,7 +251,7 @@ const services: Service[] = [
 
 		.service-item.is-open {
 			border-radius: 32px;
-			padding: 36px 40px;
+			padding: 40px;
 		}
 	}
 
