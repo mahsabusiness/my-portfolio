@@ -18,3 +18,4 @@ alwaysApply: true
 - Gap between a section title and its content is set only in SectionHeader.astro: desktop 72px, tablet 56px, mobile 40px. Do not set it in individual sections.
 - Buttons keep the same size at all breakpoints.
 - Any 16px text is font-weight 400 below lg.
+- Light sections vertical padding: 88/60/44 or 112/76/56 (desktop/tablet/mobile); dark sections keep their own values.
